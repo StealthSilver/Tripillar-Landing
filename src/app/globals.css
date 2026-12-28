@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #2c1319;
+  --color-ink-soft: #6a5257;
+  --color-paper: #fafbfb;
+  --color-sky: #d3e3ee;
+  --color-sky-deep: #a9c8dd;
+  --color-marigold: #f6a63f;
+  --color-orange: #ee7d2b;
+  --color-red: #b92b1a;
+  --color-line: #2c131926;
+
+  --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+@utility display {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.35rem 1.6rem 0.15rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: var(--color-red);
+  }
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-orange);
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .monument {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .monument[data-ready] {
+    opacity: 1;
+  }
+
+  .hero {
+    background: linear-gradient(180deg, var(--color-sky-deep) 0%, var(--color-sky) 42%, #eef3f5 78%, var(--color-paper) 100%);
+  }
+  .dusk {
+    background: linear-gradient(180deg, #2c1319 0%, #54203a 34%, #a63a35 66%, #e9793a 88%, #f0954a 100%);
+  }
+
+  /* The three pillars: flat facades with a shaded return, stepping up to the arrow. */
+  .pillar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.25rem clamp(1.5rem, 2.6vw, 2.75rem) 2.5rem;
+  }
+  .pillar-1 { background: var(--color-marigold); }
+  .pillar-2 { background: var(--color-orange); }
+  .pillar-3 {
+    background: var(--color-red);
+    color: #fff;
+    padding-top: 7.5rem;
+    clip-path: polygon(50% 0, 100% 5.5rem, 100% 100%, 0 100%, 0 5.5rem);
+  }
+  @media (min-width: 60rem) {
+    .pillar-1 { min-height: 25rem; }
+    .pillar-2 { min-height: 32rem; }
+    .pillar-3 {
+      min-height: 43rem;
+      clip-path: polygon(50% 0, 100% 8rem, 100% 100%, 0 100%, 0 8rem);
+    }
+  }
+
+  /* Seven stages as a staircase: each block is one step taller than the last. */
+  .stairs { display: grid; }
+  .stair {
+    display: grid;
+    grid-template-columns: calc(1rem + var(--i) * 0.7rem) 1fr;
+    gap: 1.25rem;
+  }
+  .stair-block { background: color-mix(in oklab, var(--color-marigold), var(--color-red) calc(var(--i) * 14%)); }
+  .stair-text { padding-block: 1.1rem; }
+  @media (min-width: 60rem) {
+    .stairs {
+      grid-template-columns: repeat(7, 1fr);
+      align-items: end;
+    }
+    .stair { display: block; }
+    .stair-block { height: calc(2.5rem + var(--i) * 3.4rem); }
+    .stair-text { padding: 0 1rem 1.25rem 0; }
+  }
+}
+
+/* Movement is an enhancement only: without support, everything is simply in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (min-width: 60rem) {
+      .pillar {
+        animation: raise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+      .stair-block {
+        transform-origin: bottom;
+        animation: grow linear both;
+        animation-timeline: --stairs;
+        animation-range: entry calc(5% + var(--i) * 7%) entry calc(50% + var(--i) * 7%);
+      }
+      .stairs { view-timeline: --stairs; }
+    }
+  }
+  .hero-copy > * {
+    animation: settle 0.9s var(--ease-rise) backwards;
+  }
+  .hero-copy > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@keyframes raise { from { translate: 0 9rem; } }
+@keyframes grow { from { scale: 1 0; } }
+@keyframes settle { from { opacity: 0; translate: 0 1.5rem; } }
