@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ButtonLink";
 import { HeroTower } from "@/components/HeroTower";
-import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -22,10 +22,9 @@ export default function NotFound() {
             The address may have changed, or it was typed slightly wrong. The rest of the site is still here.
           </p>
           <div className="hero-in mt-9 flex flex-wrap justify-center gap-3 [--i:3]">
-            <Link href="/" className="btn btn-ink group gap-2.5">
+            <ButtonLink href="/">
               Go to the home page
-              <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-            </Link>
+            </ButtonLink>
             <Link href="/contact" className="btn btn-outline">
               Contact us
             </Link>

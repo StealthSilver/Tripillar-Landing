@@ -1,18 +1,13 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ButtonLink";
 import { Cta } from "@/components/Cta";
 import { PageHero } from "@/components/PageHero";
 import { Sections } from "@/components/Sections";
 import { partnerColors } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 const description = "Partner with Tripillar to hire trained students from our partner colleges, offer internships and train your own team.";
 
-export const metadata: Metadata = {
-  title: "Industry partners",
-  description,
-  alternates: { canonical: "/partners/industry" },
-  openGraph: { title: "Industry partners", description, url: "/partners/industry" },
-};
+export const metadata = pageMetadata({ title: "Industry partners", description, path: "/partners/industry" });
 
 export default function Page() {
   return (
@@ -23,9 +18,9 @@ export default function Page() {
         lead="Meet trained students from our 20 partner colleges through campus placement drives."
         scene="factory"
       >
-        <Link href="/contact" className="btn btn-ink">
+        <ButtonLink href="/contact">
           Become an industry partner
-        </Link>
+        </ButtonLink>
       </PageHero>
       <Sections
         sections={[

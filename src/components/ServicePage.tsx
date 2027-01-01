@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { softwareList, trainingList, type Service } from "@/lib/site";
+import { ButtonLink } from "./ButtonLink";
 import { Cta } from "./Cta";
 import { ArrowRight } from "./icons";
 import { PageHero } from "./PageHero";
 import { Sections } from "./Sections";
 
-export const serviceMetadata = (service: Service): Metadata => ({
-  title: service.metaTitle,
-  description: service.lead,
-  alternates: { canonical: service.href },
-  openGraph: { title: service.metaTitle, description: service.lead, url: service.href },
-});
+export const serviceMetadata = ({ metaTitle, lead, href }: Service) => pageMetadata({ title: metaTitle, description: lead, path: href });
 
 /** Shared layout for every training and software page. Its content is in lib/site.ts. */
 export function ServicePage({ service }: { service: Service }) {
@@ -21,9 +17,9 @@ export function ServicePage({ service }: { service: Service }) {
   return (
     <main>
       <PageHero color={service.color} title={service.title} lead={service.lead} scene={service.scene}>
-        <Link href="/contact" className="btn btn-ink">
+        <ButtonLink href="/contact">
           Contact us
-        </Link>
+        </ButtonLink>
       </PageHero>
       <Sections sections={service.sections} />
       <nav aria-label={isTraining ? "Other training" : "Other software services"} className="wrap">

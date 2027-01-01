@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ButtonLink";
 import { Cta } from "@/components/Cta";
 import { PageHero } from "@/components/PageHero";
 import { CollegeList } from "@/components/Partners";
 import { Sections } from "@/components/Sections";
 import { partnerColors } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 const description = "Tripillar works with 20 colleges in 8 cities across 4 states, training students and running campus placement drives.";
 
-export const metadata: Metadata = {
-  title: "College partners",
-  description,
-  alternates: { canonical: "/partners/college" },
-  openGraph: { title: "College partners", description, url: "/partners/college" },
-};
+export const metadata = pageMetadata({ title: "College partners", description, path: "/partners/college" });
 
 export default function Page() {
   return (
@@ -24,9 +19,9 @@ export default function Page() {
         lead="We work with 20 colleges in 8 cities across 4 states, training their students and running campus placement drives."
         scene="college"
       >
-        <Link href="/contact" className="btn btn-ink">
+        <ButtonLink href="/contact">
           Become a partner college
-        </Link>
+        </ButtonLink>
       </PageHero>
       <section className="wrap section-y pb-0!">
         <h2 className="heading-2 mb-12 max-w-[18ch] lg:mb-16">Some of the colleges we work with</h2>

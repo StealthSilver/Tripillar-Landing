@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { ButtonLink } from "./ButtonLink";
 import { CollegeTicker } from "./CollegeTicker";
 import { HeroTower } from "./HeroTower";
-import { ArrowRight } from "./icons";
 
 /** Fills one screen. Text and tower sit side by side, or stacked on small screens, with the ticker along the bottom. */
 export function Hero() {
@@ -31,10 +31,9 @@ export function Hero() {
             We work with colleges to give students technical training, internships and placement drives, so they graduate ready to work.
           </p>
           <div className="hero-in mt-[clamp(1rem,2.6svh,1.75rem)] [--i:3] lg:mt-[5svh]">
-            <Link href="/contact" className="btn btn-ink group gap-2.5">
+            <ButtonLink href="/contact">
               Partner with us
-              <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-            </Link>
+            </ButtonLink>
           </div>
         </div>
 

@@ -164,7 +164,7 @@ export function Navbar() {
             href={LMS_URL}
             target="_blank"
             rel="noopener"
-            className="group hidden h-8.5 items-center gap-2 rounded-md border border-current/20 px-3.5 text-sm font-medium transition-colors hover:bg-current/10 lg:inline-flex"
+            className="group hidden h-8.5 items-center gap-2 rounded-md border border-current/20 px-3.5 text-sm font-semibold transition-colors hover:bg-current/10 lg:inline-flex"
           >
             LMS login
             <NewTabArrow className="size-2.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
@@ -172,7 +172,7 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="inline-flex h-9 items-center rounded-md bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/85 lg:h-8.5"
+            className="inline-flex h-9 items-center rounded-md bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-ink/85 lg:h-8.5"
           >
             Contact us
           </Link>

@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { about, collegeLogos, colleges, industryPartners, partnerColors } from "@/lib/site";
 import { Cube } from "./Block";
-import { ArrowRight } from "./icons";
+import { ButtonLink } from "./ButtonLink";
 import { Line, Pill } from "./Threads";
 
 export function CollegeList() {
@@ -29,10 +28,9 @@ function Panel({ name, color, text, href, link, children }: { name: string; colo
         {text}
       </p>
       {children}
-      <Link href={href} className="btn btn-ink group mt-9 gap-2.5 lg:mt-11">
+      <ButtonLink href={href} className="mt-9 lg:mt-11">
         {link}
-        <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

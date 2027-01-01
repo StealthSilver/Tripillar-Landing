@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { contact } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 const description = "Talk to Tripillar about student training, campus placement drives, corporate training or software development.";
 
-export const metadata: Metadata = {
-  title: "Contact us",
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact us", description, url: "/contact" },
-};
+export const metadata = pageMetadata({ title: "Contact us", description, path: "/contact" });
 
 export default function Page() {
   return (

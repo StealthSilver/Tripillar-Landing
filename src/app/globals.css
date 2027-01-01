@@ -17,7 +17,9 @@
     --line: color-mix(in oklab, var(--color-ink) 12%, transparent);
     --spark: var(--color-orange);
   }
+  /* Shows past the top and bottom of the page when it is pulled; both ends are cream. */
   html {
+    background: var(--color-cream);
     scroll-padding-top: 3.5rem;
   }
   body {
@@ -94,11 +96,11 @@
 /* The pale sky behind the hero, the loader and the top of each page. --glow tints it. */
 .sky {
   background:
-    radial-gradient(60rem min(30rem, 38%) at 50% 62%, color-mix(in oklab, var(--glow, var(--color-orange)) 20%, transparent), transparent),
+    radial-gradient(110% 38% at 50% 62%, color-mix(in oklab, var(--glow, var(--color-orange)) 20%, transparent), transparent),
     linear-gradient(var(--color-cream), var(--sky-end, #fff) 90%);
   @variant lg {
     background:
-      radial-gradient(min(38vw, 40rem) min(26rem, 50%) at 73% 48%, color-mix(in oklab, var(--glow, var(--color-orange)) 24%, transparent), transparent),
+      radial-gradient(38% 50% at 73% 48%, color-mix(in oklab, var(--glow, var(--color-orange)) 24%, transparent), transparent),
       linear-gradient(var(--color-cream), var(--sky-end, #fff) 90%);
   }
 }
