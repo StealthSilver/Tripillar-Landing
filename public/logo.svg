@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 144" role="img" aria-label="Tripillar" fill="none" stroke-width="15">
+  <path stroke="#ec7a28" d="M0 22.5h87M43.5 22.5V120M111.5 120V22.5H160a27 27 0 0 1 0 54h-48.500M154 76.500 187 120M223.500 15v105M264.500 120V22.500H308a29 29 0 0 1 0 58h-43.500"/>
+  <path fill="#c42d1b" d="m368 0 23 39h-15v51l15 15v39l-23-22-23 22v-39l15-15V39h-15z"/>
+  <path stroke="#1c0d11" d="M410.500 15v97.500H470M495.500 15v97.500H555M684.500 120V22.500H733a27 27 0 0 1 0 54h-48.500M727 76.500 760 120"/>
+  <path fill="#1c0d11" fill-rule="evenodd" d="M560 120 602 15h18l42 105h-16.500l-11.500-30h-46l-11.500 30zM593.500 76.500h35L611 30z"/>
+</svg>
