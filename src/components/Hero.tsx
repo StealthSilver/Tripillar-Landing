@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "./ButtonLink";
 import { CollegeTicker } from "./CollegeTicker";
 import { HeroTower } from "./HeroTower";
+import { Leave } from "./Motion";
 
 /** Fills one screen. Text and tower sit side by side, or stacked on small screens, with the ticker along the bottom. */
 export function Hero() {
@@ -13,12 +14,14 @@ export function Hero() {
       </div>
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col lg:grid lg:grid-cols-[1.12fr_1fr] lg:content-center lg:px-20 lg:pb-[3svh]">
-        <div className="relative z-10 flex flex-col items-center px-4 pt-[clamp(1.25rem,4.5svh,3.5rem)] text-center lg:items-start lg:self-start lg:pt-[4svh] lg:pl-10 lg:pr-0 lg:text-left">
+        <Leave
+          className="relative z-10 flex flex-col items-center px-4 pt-[clamp(1.25rem,4.5svh,3.5rem)] text-center lg:items-start lg:self-start lg:pt-[4svh] lg:pl-10 lg:pr-0 lg:text-left"
+        >
           <Link
             href="/partners/industry"
-            className="hero-in group flex items-center gap-2 rounded-full border border-ink/12 bg-white p-1 pr-3.5 text-left text-xs transition-colors hover:border-orange"
+            className="hero-in group flex items-center gap-2 rounded-full border border-ink/12 bg-white p-1 pr-3.5 text-left text-xs max-[359px]:gap-1.5 max-[359px]:pr-2.5 max-[359px]:text-[0.625rem] transition-colors hover:border-orange"
           >
-            <span className="rounded-full bg-peach px-2.5 py-0.5 font-semibold text-ink">2025–26</span>
+            <span className="shrink-0 rounded-full bg-peach px-2.5 py-0.5 font-semibold text-ink">2025–26</span>
             <span>
               Placements and internships in <span className="underline decoration-ink/35 underline-offset-4 group-hover:decoration-ink">57 companies</span>
             </span>
@@ -31,11 +34,9 @@ export function Hero() {
             We work with colleges to give students technical training, internships and placement drives, so they graduate ready to work.
           </p>
           <div className="hero-in mt-[clamp(1rem,2.6svh,1.75rem)] [--i:3] lg:mt-[5svh]">
-            <ButtonLink href="/contact">
-              Partner with us
-            </ButtonLink>
+            <ButtonLink href="/contact">Partner with us</ButtonLink>
           </div>
-        </div>
+        </Leave>
 
         <HeroTower />
       </div>

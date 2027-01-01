@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Installed skills, not part of the site
+    ".claude/**",
+    // Copied unchanged from the stageshow skill
+    "src/stageshow/**",
   ]),
 ]);
 

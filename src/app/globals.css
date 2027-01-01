@@ -52,23 +52,6 @@
     padding-inline: 5rem;
   }
 }
-@utility section-y {
-  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
-}
-@utility heading-1 {
-  font-size: clamp(2.5rem, 1rem + 3.6vw, 4.75rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-@utility heading-2 {
-  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
 @utility btn {
   display: inline-flex;
   min-height: 3rem;
@@ -113,8 +96,10 @@
 .hero-grid-low {
   mask-image: linear-gradient(transparent 35%, #000 75%);
 }
-.tower-fallback {
-  mask-image: linear-gradient(#000 74%, transparent);
+/* Live 3D objects. The edges fade, so a soft shadow never stops at a straight line. */
+.stage-3d {
+  mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
 /* Two-tone headings in the About section */
 .statement {
@@ -124,6 +109,7 @@
   font-weight: 350;
   line-height: 1.08;
   letter-spacing: -0.04em;
+  text-wrap: balance;
   color: color-mix(in oklab, var(--color-ink) 62%, #fff);
   strong {
     display: block;
@@ -135,6 +121,15 @@
   margin-inline: 0;
   font-size: clamp(2.75rem, 1.2rem + 4.2vw, 4.5rem);
   line-height: 1.02;
+}
+/* Inner pages have longer titles, sized so each tone keeps to one line on large screens */
+.page-title {
+  max-width: 12em;
+  font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3rem);
+  /* Beside the 3D object, where there is less room at first */
+  @variant lg {
+    font-size: clamp(2.5rem, -0.6rem + 4.8vw, 3.625rem);
+  }
 }
 .statement-lg {
   font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem);
@@ -159,14 +154,23 @@
   border-color: color-mix(in oklab, var(--c) 24%, #fff);
   background: linear-gradient(color-mix(in oklab, var(--c) 9%, #fff), #fff 78%);
 }
-.step-link {
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    translate 0.25s;
+/* Tiles in the bento grids: one radius, one tint, no outline. What they show may run off the edge. */
+.tile {
+  position: relative;
+  overflow: clip;
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--c) 8%, #fff);
+}
+/* The one tile a grid leads with */
+.tile-lead {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c) 10%, #fff), color-mix(in oklab, var(--c) 24%, #fff));
+}
+.tile-link {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--c) 7%, #fff) 30%, color-mix(in oklab, var(--c) 20%, #fff));
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow 0.35s;
   &:hover {
-    border-color: var(--c);
-    box-shadow: 0 24px 48px -24px color-mix(in oklab, var(--c) 55%, transparent);
+    box-shadow: 0 28px 56px -32px color-mix(in oklab, var(--c) 60%, transparent);
   }
 }
 .step-arrow {
@@ -175,10 +179,94 @@
   transition:
     background-color 0.25s,
     color 0.25s;
-  .step-link:hover &,
+  .tile-link:hover &,
   a&:hover {
     background: color-mix(in oklab, var(--c) 82%, #000);
     color: #fff;
+  }
+}
+/* Questions that open to show their answer */
+.faq {
+  transition: border-color 0.2s;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-plus {
+    transform-origin: center;
+    transition: scale 0.2s;
+  }
+  &:hover,
+  &[open] {
+    border-color: var(--color-orange);
+  }
+  &[open] .faq-plus {
+    scale: 1 0;
+  }
+  /* The answer opens and closes smoothly where the browser can do it, and at once elsewhere. */
+  &::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+  }
+  &[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+/* The product window on the custom software tile, from the stageshow kit. It runs off the tile's right and bottom edges. */
+.software-demo {
+  margin-top: auto;
+  .ss-stage {
+    overflow: hidden;
+    background: transparent;
+    font-family: inherit;
+  }
+  .demo-window {
+    position: absolute;
+    inset: 16px -40px -40px 32px;
+    --ss-canvas: #fff;
+    box-shadow:
+      0 0 0 1px rgb(28 13 17 / 0.07),
+      0 24px 48px -16px color-mix(in oklab, var(--c) 45%, transparent);
+  }
+  .demo-side {
+    display: grid;
+    gap: 4px;
+    padding: 6px 8px;
+    span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 7px;
+      padding: 8px;
+    }
+    [data-on] {
+      background: rgb(28 13 17 / 0.05);
+    }
+  }
+  .demo-list {
+    padding: 18px 64px 16px 20px;
+    height: 100%;
+    background: #fff;
+  }
+  .demo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 26px;
+    font-size: 17px;
+    [data-layout="compact"] & {
+      padding-block: 14px;
+      font-size: 16px;
+    }
+    font-weight: 500;
+    color: var(--color-ink);
+    + .demo-row {
+      border-top: 1px solid rgb(28 13 17 / 0.07);
+    }
+    > :last-child {
+      margin-left: auto;
+    }
   }
 }
 /* The same sky upside down, from the white page into the cream footer */
@@ -296,7 +384,42 @@
   }
 }
 
+/* Between pages: the old one leaves quickly, the new one settles in. The navbar stays put above both. */
+.navbar {
+  view-transition-name: navbar;
+}
+::view-transition-group(navbar) {
+  z-index: 10;
+  animation: none;
+}
+::view-transition-old(navbar) {
+  display: none;
+}
+::view-transition-new(navbar) {
+  animation: none;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.16s ease-in both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .faq::details-content {
+    interpolate-size: allow-keywords;
+    transition:
+      height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 0.25s,
+      content-visibility 0.35s allow-discrete;
+  }
   .hero-in {
     animation: hero-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: calc(var(--intro, 0s) + var(--i, 0) * 110ms);
@@ -314,10 +437,6 @@
   .thread-run {
     animation: thread-run 5s linear infinite;
     animation-delay: calc(var(--i) * -1.7s);
-  }
-  .pillar-rise {
-    animation: pillar-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    animation-delay: calc(var(--intro, 0s) + var(--i) * 140ms);
   }
   /* CSS only, so the page is never stuck behind the loader if scripts fail. */
   .loader {
@@ -390,9 +509,16 @@
     transform: translateX(-50%);
   }
 }
-@keyframes pillar-rise {
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes page-in {
   from {
-    transform: translateY(900px);
+    opacity: 0;
+    translate: 0 14px;
   }
 }
 @keyframes loader-turn {

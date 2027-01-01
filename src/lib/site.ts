@@ -1,4 +1,6 @@
-/** All site content lives here, so copy can change without touching layout. */
+import type { Heading, PagePath } from "./pages";
+
+/** Site-wide content and the home page. What the inner pages say below their heroes is in pages.ts. */
 
 export const contact = {
   email: "info@tripillar.org",
@@ -31,33 +33,25 @@ export type Scene =
   | "servers"
   | "phone"
   | "browser"
-  | "factory";
-
-type Item = { name: string; text?: string };
-
-export type Section = {
-  title: string;
-  intro?: string;
-  items: Item[];
-  /** The items happen in order, so they are numbered. */
-  ordered?: boolean;
-};
+  | "factory"
+  | "letter";
 
 export type Service = {
-  href: string;
+  href: PagePath;
   /** Name in the navbar and footer */
   label: string;
   /** Browser tab and search result title */
   metaTitle: string;
-  title: string;
+  /** In two tones: lighter line, darker line */
+  title: Heading;
   lead: string;
   /** Colour, heading and one line for its card on the home page */
   color: string;
   cardTitle: string;
   summary: string;
   scene: Scene;
-  sections: Section[];
-  cta: string;
+  /** Heading above the last button on its page */
+  cta: Heading;
 };
 
 export const training = {
@@ -65,155 +59,49 @@ export const training = {
     href: "/training/colleges",
     label: "For colleges",
     metaTitle: "Institutional training programs for colleges",
-    title: "Get your students ready, then get them placed",
+    title: ["Get your students ready,", "then get them placed"],
     lead: "Institutional training programs for colleges that want to upskill their students and open real career opportunities for them.",
     summary: "Skill workshops, internships and campus placement drives for your students.",
     scene: "college",
     color: "#dd4527",
     cardTitle: "Students ready for placement",
-    sections: [
-      {
-        title: "Circle of Transformation",
-        intro: "The full route from classroom to career, and support that continues after joining.",
-        ordered: true,
-        items: [
-          { name: "Skill workshops", text: "Aptitude, communication and technical basics." },
-          { name: "Internships", text: "Practical experience inside a company." },
-          { name: "Career counselling", text: "Guidance on the roles that fit each student." },
-          { name: "Mock interviews", text: "Practice rounds with honest feedback." },
-          { name: "Certifications", text: "Industry credentials for the résumé." },
-          { name: "Placement", text: "Campus drives with hiring companies." },
-          { name: "Alumni support", text: "Help that continues after the first job starts." },
-        ],
-      },
-      {
-        title: "Career Advancement Program",
-        intro: "Training, mentorship and placement support in one program.",
-        items: [
-          { name: "Skills workshops" },
-          { name: "Personal career coaching" },
-          { name: "Professional development resources" },
-          { name: "Mock interviews and résumé review" },
-          { name: "Networking opportunities" },
-          { name: "Placement assistance and job referrals" },
-        ],
-      },
-      {
-        title: "Faculty Development Program",
-        intro: "For educators who want stronger teaching skills and current technology in the classroom.",
-        items: [
-          { name: "Training modules" },
-          { name: "Curriculum design and development" },
-          { name: "Technology integration workshops" },
-          { name: "Teaching innovation seminars" },
-          { name: "Peer collaboration and mentoring" },
-          { name: "Ongoing support and resources" },
-        ],
-      },
-    ],
-    cta: "Bring Tripillar to your campus",
+    cta: ["Bring Tripillar", "to your campus"],
   },
   companies: {
     href: "/training/companies",
     label: "For companies",
     metaTitle: "Corporate training programs",
-    title: "Training shaped around your business",
+    title: ["Training shaped", "around your business"],
     lead: "Corporate training programs for professionals at every level of your organisation, in any industry.",
     summary: "Technical, leadership and sales training for teams at every level.",
     scene: "company",
     color: "#2f6fed",
     cardTitle: "Stronger teams",
-    sections: [
-      {
-        title: "What we train teams in",
-        intro: "Choose one area or combine several into a single program.",
-        items: [
-          { name: "Technical training", text: "The tools and technologies your team works with." },
-          { name: "Soft skills", text: "Communication, teamwork and time management." },
-          { name: "Sales and customer service", text: "Better conversations before and after the sale." },
-          { name: "Leadership development", text: "For new managers and experienced ones." },
-          { name: "Compliance", text: "The rules and standards your work has to meet." },
-          { name: "Professional development", text: "Growth for people in the roles they have now." },
-        ],
-      },
-    ],
-    cta: "Plan training for your team",
+    cta: ["Plan training", "for your team"],
   },
   professionals: {
     href: "/training/professionals",
     label: "For professionals",
     metaTitle: "Skill development program",
-    title: "Grow in the role you have, or prepare for the next",
+    title: ["Grow in the role you have,", "or prepare for the next"],
     lead: "A skill development program made of modules, so you can work on exactly what you need.",
     summary: "Skill-building modules for the role you have, or the one you want next.",
     scene: "steps",
     color: "#12927a",
     cardTitle: "A step up at work",
-    sections: [
-      {
-        title: "Skills you can build",
-        intro: "Every session includes practical work, so you leave having done it.",
-        items: [
-          { name: "Technical skills", text: "Current tools and technologies, learned by using them." },
-          { name: "Soft skills", text: "Clear communication and confident presentation." },
-          { name: "Sales and customer service", text: "Understanding customers and helping them decide." },
-          { name: "Leadership and management", text: "Leading people, projects and decisions." },
-          { name: "Entrepreneurship and innovation", text: "Turning an idea into something that works." },
-        ],
-      },
-    ],
-    cta: "Start building your skills",
+    cta: ["Start building", "your skills"],
   },
   jobSeekers: {
     href: "/training/job-seekers",
     label: "For job seekers",
     metaTitle: "Employment readiness training",
-    title: "Be ready for everything a recruiter tests",
+    title: ["Be ready for everything", "a recruiter tests"],
     lead: "Employment readiness training in the core skills recruiters look for, plus a specialist track for engineering or MBA students.",
     summary: "Aptitude, interviews and a specialist engineering or MBA track.",
     scene: "briefcase",
     color: "#7a4be0",
     cardTitle: "Ready for the interview",
-    sections: [
-      {
-        title: "Core skills",
-        intro: "The foundation for every learner, whatever the role.",
-        items: [
-          { name: "Quantitative aptitude" },
-          { name: "Logical reasoning" },
-          { name: "Verbal ability" },
-          { name: "Soft skills" },
-          { name: "Technical training" },
-        ],
-      },
-      {
-        title: "Engineering track",
-        intro: "Domain training for engineering students.",
-        items: [
-          { name: "C and C++" },
-          { name: "Java full stack" },
-          { name: "Python" },
-          { name: "Data structures" },
-          { name: "Embedded systems" },
-          { name: "VLSI" },
-          { name: "CATIA V5" },
-          { name: "Engineering design" },
-        ],
-      },
-      {
-        title: "MBA track",
-        intro: "Domain training for MBA students.",
-        items: [
-          { name: "Social media marketing" },
-          { name: "Stock markets and trading" },
-          { name: "Mergers and acquisitions" },
-          { name: "Hiring strategies for HR" },
-          { name: "Payroll management" },
-          { name: "Affiliate marketing" },
-        ],
-      },
-    ],
-    cta: "Get ready for your next interview",
+    cta: ["Get ready for", "your next interview"],
   },
 } satisfies Record<string, Service>;
 
@@ -222,73 +110,37 @@ export const software = {
     href: "/software/custom-software",
     label: "Custom software",
     metaTitle: "Custom software development",
-    title: "Software built for how you work",
+    title: ["Software built", "for how you work"],
     lead: "From enterprise applications to solutions for one specific problem, designed around your business.",
     summary: "Enterprise systems, cloud, AI and connected devices.",
     scene: "servers",
     color: "#ea8a14",
     cardTitle: "Systems built for your business",
-    sections: [
-      {
-        title: "What we build",
-        items: [
-          { name: "Enterprise applications", text: "Tailored software that streamlines daily operations." },
-          { name: "Cloud solutions", text: "Scalable, secure systems that keep running costs in check." },
-          { name: "AI and machine learning", text: "Automate repetitive tasks and learn from your data." },
-          { name: "Internet of Things", text: "Connect devices and act on data as it arrives." },
-          { name: "Blockchain", text: "Transparent, secure records for transactions and data." },
-        ],
-      },
-    ],
-    cta: "Tell us what you need built",
+    cta: ["Tell us what", "you need built"],
   },
   applications: {
     href: "/software/applications",
     label: "Applications",
     metaTitle: "Mobile and web application development",
-    title: "Apps for every screen your customers use",
+    title: ["Apps for every screen", "your customers use"],
     lead: "Mobile, web and enterprise applications, designed and developed around your goals.",
     summary: "iOS, Android and web apps, native or cross-platform.",
     scene: "phone",
     color: "#d23c80",
     cardTitle: "Apps for every device",
-    sections: [
-      {
-        title: "What we build",
-        items: [
-          { name: "Mobile apps", text: "Fast, reliable apps for iOS and Android." },
-          { name: "Web applications", text: "From SaaS platforms to complex internal tools." },
-          { name: "Cross-platform apps", text: "One app for every device, in React Native or Flutter." },
-          { name: "Enterprise apps", text: "Smoother workflows and easier collaboration for teams." },
-          { name: "IoT apps", text: "Control connected devices and see what they report." },
-          { name: "Blockchain apps", text: "Decentralised applications for many industries." },
-        ],
-      },
-    ],
-    cta: "Talk to us about your app",
+    cta: ["Talk to us", "about your app"],
   },
   websites: {
     href: "/software/websites",
     label: "Websites",
     metaTitle: "Website development",
-    title: "Websites that bring customers in",
+    title: ["Websites that", "bring customers in"],
     lead: "Business websites and online stores, with the design and marketing to support them.",
     summary: "Business sites and online stores, with UI/UX design and marketing.",
     scene: "browser",
     color: "#1497c2",
     cardTitle: "Websites that win customers",
-    sections: [
-      {
-        title: "What we do",
-        items: [
-          { name: "Website development", text: "Dynamic sites and web applications on current technology." },
-          { name: "Online stores", text: "Secure storefronts that are simple to buy from and to run." },
-          { name: "UI/UX design", text: "Interfaces designed around the people who use them." },
-          { name: "Digital marketing", text: "Planned campaigns that help the right people find you." },
-        ],
-      },
-    ],
-    cta: "Start your new website",
+    cta: ["Start your", "new website"],
   },
 } satisfies Record<string, Service>;
 
@@ -354,20 +206,8 @@ export const about = {
   ],
 };
 
-export const colleges = [
-  "Presidency University",
-  "JSSATE Bengaluru",
-  "Sai Vidya Institute of Technology",
-  "New Horizon College of Engineering",
-  "Dayananda Sagar College of Engineering",
-  "Bangalore Technological Institute",
-  "Sir M. Visvesvaraya Institute of Technology",
-  "RNS Institute of Technology",
-  "Bapuji Institute of Engineering and Technology",
-  "Sapthagiri NPS University",
-  "Sapthagiri College of Engineering",
-  "Dr. Ambedkar Institute of Technology",
-];
+/** Partner colleges we have no logo for yet. */
+export const collegesWithoutLogo = ["Sapthagiri College of Engineering"];
 
 /** Each college's emblem, cut from its logo, with the name on two lines. For the hero ticker, where full logos are too long to read. */
 export const collegeEmblems = [

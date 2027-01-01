@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Loader } from "@/components/Loader";
+import { MotionRoot } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
@@ -22,9 +23,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-IN" className={figtree.variable}>
       <body>
         <Loader />
-        <Navbar />
-        {children}
-        <Footer />
+        {/* Without scripts nothing would reveal the sections, so show them from the start. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        <MotionRoot>
+          <Navbar />
+          {children}
+          <Footer />
+        </MotionRoot>
       </body>
     </html>
   );
