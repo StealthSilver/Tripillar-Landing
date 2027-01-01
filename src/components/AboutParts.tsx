@@ -55,7 +55,7 @@ export function Numbers() {
 }
 
 /** Books, a laptop and a briefcase, as on the hero's three pillars. */
-const art = ["train", "practise", "hired"] as const;
+const art = ["train", "practice", "hired"] as const;
 
 export function Steps() {
   return (

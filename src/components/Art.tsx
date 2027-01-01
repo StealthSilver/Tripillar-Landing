@@ -11,7 +11,7 @@ const sizes = {
   "404": { width: 1120, height: 1040 },
   monument: { width: 1040, height: 1200 },
   train: { width: 600, height: 640 },
-  practise: { width: 600, height: 640 },
+  practice: { width: 600, height: 640 },
   hired: { width: 600, height: 640 },
   blocks: { width: 440, height: 500 },
 };

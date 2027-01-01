@@ -88,7 +88,7 @@ const briefcase: Belonging = (add, paint, colors) => {
   add(tube([[-0.15, 0.56, 0], [-0.145, 0.67, 0], [-0.1, 0.7, 0], [0.1, 0.7, 0], [0.145, 0.67, 0], [0.15, 0.56, 0]], 0.025), ink);
 };
 
-/** What each step is about: books to learn from, a laptop to practise on, a briefcase for the job. */
+/** What each step is about: books to learn from, a laptop to practice on, a briefcase for the job. */
 export const belongings = [books, laptop, briefcase];
 
 /**

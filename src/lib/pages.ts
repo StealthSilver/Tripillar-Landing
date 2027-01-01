@@ -59,7 +59,7 @@ export const pages = {
           name: "Career Advancement Program",
           text: "Training, mentorship and placement support for your students",
           items: [
-            { name: "Skills workshops", text: "Technical and workplace skills, practised in every session." },
+            { name: "Skills workshops", text: "Technical and workplace skills, practiced in every session." },
             { name: "Career coaching", text: "Personal guidance on goals, strengths and next steps." },
             { name: "Learning resources", text: "Material students can use to keep improving between sessions." },
             { name: "Interviews and résumés", text: "Mock interviews, and a careful review of every résumé." },
@@ -177,7 +177,7 @@ export const pages = {
       intro: "You leave having done it, as well as having heard about it.",
       items: [
         { label: "Learn", name: "Understand the idea", text: "A trainer explains the topic with examples you will recognise from work." },
-        { label: "Practise", name: "Try it yourself", text: "You work through realistic exercises and ask questions as they come up." },
+        { label: "Practice", name: "Try it yourself", text: "You work through realistic exercises and ask questions as they come up." },
         { label: "Improve", name: "Get feedback", text: "You find out what went well and what to work on next." },
       ],
     },
@@ -267,7 +267,7 @@ export const pages = {
       title: ["From first lesson", "to interview day"],
       items: [
         { label: "Prepare", name: "Build the basics", text: "Workshops cover the core skills, then the specialist subjects you choose." },
-        { label: "Rehearse", name: "Practise the interview", text: "Mock interviews feel like the real thing, so the real one feels familiar." },
+        { label: "Rehearse", name: "Practice the interview", text: "Mock interviews feel like the real thing, so the real one feels familiar." },
         { label: "Refine", name: "Use the feedback", text: "Trainers show you what to improve in your answers and your résumé." },
       ],
     },

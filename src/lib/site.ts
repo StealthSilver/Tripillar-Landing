@@ -195,7 +195,7 @@ export const about = {
   /** One per pillar in the hero. */
   steps: [
     { name: "Train", color: "#2f6fed", title: "Courses that keep up", text: "When companies change the tools they use, we change what we teach. Students learn what is used at work today." },
-    { name: "Practise", color: "#ec7a28", title: "Practice in every session", text: "Students use each topic as they learn it, then put it to work in internships." },
+    { name: "Practice", color: "#ec7a28", title: "Practice in every session", text: "Students use each topic as they learn it, then put it to work in internships." },
     { name: "Get hired", color: "#12927a", title: "Interviews on campus", text: "Mock interviews prepare students for placement drives, where they meet companies that are hiring." },
   ],
   numbers: [
