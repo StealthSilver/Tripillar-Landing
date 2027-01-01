@@ -1,31 +1,27 @@
-import { software } from "@/lib/site";
+import { softwareList } from "@/lib/site";
+import { ServiceCard } from "./ServiceCard";
+import { Line, Split } from "./Threads";
 
 export function Software() {
   return (
-    <section id="software" className="py-20 lg:py-32">
-      <div className="wrap grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div>
-          <h2 className="display">We also build software</h2>
-          <p className="mt-6 max-w-[26rem] text-xl text-ink-soft">
-            Alongside training, our development team designs and builds software for clients.
-          </p>
-        </div>
-        <ul className="border-t-2 border-ink">
-          {software.map((s) => (
-            <li key={s.title} className="border-b border-line">
-              <a
-                href={s.href}
-                className="group grid gap-2 py-7 sm:grid-cols-2 sm:gap-8 lg:py-9"
-              >
-                <h3 className="text-[1.75rem] decoration-orange decoration-2 underline-offset-[0.25em] group-hover:underline lg:text-[2rem]">
-                  {s.title}
-                </h3>
-                <p className="text-ink-soft">{s.body}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+    <section id="software" className="wrap pb-16 pt-16 lg:px-17.5 lg:pb-20 lg:pt-20" aria-labelledby="software-title">
+      <div className="text-center">
+        <h2 id="software-title" className="statement">
+          We build <strong>software too</strong>
+        </h2>
+        <p className="mx-auto mt-6 max-w-[44ch] text-balance text-lg leading-relaxed text-ink/75">
+          The same company that trains developers also designs and builds software for businesses.
+        </p>
       </div>
+      <Line className="mt-10 h-20 lg:mt-12 lg:h-16" />
+      <Split columns={3} />
+      <ul className="grid gap-y-12 lg:grid-cols-3">
+        {softwareList.map((service) => (
+          <li key={service.href} className="lg:px-2.5">
+            <ServiceCard service={service} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

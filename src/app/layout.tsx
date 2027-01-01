@@ -1,12 +1,11 @@
-import type { Metadata, Viewport } from "next";
-import { Anek_Latin } from "next/font/google";
+import type { Metadata } from "next";
+import { Figtree } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Loader } from "@/components/Loader";
+import { Navbar } from "@/components/Navbar";
 import "./globals.css";
 
-const anek = Anek_Latin({
-  variable: "--font-anek",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 const title = "Tripillar | Technical training and campus placement";
 const description =
@@ -14,17 +13,20 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tripillar.org"),
-  title,
+  title: { default: title, template: "%s | Tripillar" },
   description,
   openGraph: { title, description, url: "/", siteName: "Tripillar", locale: "en_IN", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#a9c8dd" };
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={anek.variable}>
-      <body>{children}</body>
+    <html lang="en-IN" className={figtree.variable}>
+      <body>
+        <Loader />
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

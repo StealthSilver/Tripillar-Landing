@@ -1,30 +1,21 @@
-import { Approach } from "@/components/Approach";
-import { Contact } from "@/components/Contact";
-import { Header } from "@/components/Header";
+import { About } from "@/components/About";
+import { Cta } from "@/components/Cta";
 import { Hero } from "@/components/Hero";
-import { Journey } from "@/components/Journey";
 import { Partners } from "@/components/Partners";
-import { Programs } from "@/components/Programs";
 import { Software } from "@/components/Software";
 import { Testimonials } from "@/components/Testimonials";
+import { Training } from "@/components/Training";
 
 export default function Home() {
   return (
-    <>
-      <a href="#main" className="btn btn-ink fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Approach />
-        <Journey />
-        <Programs />
-        <Partners />
-        <Software />
-        <Testimonials />
-        <Contact />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <About />
+      <Partners />
+      <Training />
+      <Software />
+      <Testimonials />
+      <Cta />
+    </main>
   );
 }
