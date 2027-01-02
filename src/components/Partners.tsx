@@ -7,9 +7,9 @@ import { Line, Pill } from "./Threads";
 
 export function CollegeLogos() {
   return (
-    <ul className="mt-9 grid w-full grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:mt-11 lg:grid-cols-4">
+    <ul className="mt-9 flex w-full flex-wrap justify-center gap-(--gap) [--gap:0.625rem] [--cols:2] sm:[--gap:0.75rem] md:[--cols:3] lg:mt-11 lg:[--cols:4]">
       {collegeLogos.map(({ name, src, width, height }, i) => (
-        <Reveal as="li" key={src} i={i % 4} className="grid h-20 place-items-center rounded-xl border border-ink/8 bg-white px-4 sm:h-30 sm:px-7">
+        <Reveal as="li" key={src} i={i % 4} className="grid h-20 w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols)-0.01px)] place-items-center rounded-xl border border-ink/8 bg-white px-4 sm:h-30 sm:px-7">
           <Image src={src} alt={name} width={width} height={height} unoptimized className="max-h-11 sm:max-h-13 w-auto max-w-full object-contain" />
         </Reveal>
       ))}

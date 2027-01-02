@@ -209,18 +209,17 @@ export const about = {
   ],
 };
 
-/** Partner colleges we have no logo for yet. */
-export const collegesWithoutLogo = ["Sapthagiri College of Engineering"];
-
 /** Each college's emblem, cut from its logo, with the name on two lines. For the hero ticker, where full logos are too long to read. */
 export const collegeEmblems = [
   { name: "Presidency", rest: "University", src: "/logos/emblems/presidency-university.webp", width: 92, height: 65 },
   { name: "JSSATE", rest: "Bengaluru", src: "/logos/emblems/jssate-bengaluru.webp", width: 152, height: 150 },
   { name: "Sai Vidya", rest: "Institute of Technology", src: "/logos/emblems/sai-vidya.webp", width: 117, height: 120 },
+  { name: "Channabasaveshwara", rest: "Institute of Technology, Tumkur", src: "/logos/emblems/channabasaveshwara.webp", width: 245, height: 115 },
   { name: "New Horizon", rest: "College of Engineering", src: "/logos/emblems/new-horizon.webp", width: 118, height: 98 },
   { name: "O.P. Jindal", rest: "University", src: "/logos/emblems/op-jindal-university.webp", width: 151, height: 150 },
   { name: "Dayananda Sagar", rest: "College of Engineering", src: "/logos/emblems/dayananda-sagar.webp", width: 72, height: 72 },
   { name: "Bangalore", rest: "Technological Institute", src: "/logos/emblems/bangalore-technological-institute.webp", width: 133, height: 82 },
+  { name: "Sapthagiri", rest: "College of Engineering", src: "/logos/emblems/sapthagiri-engineering.webp", width: 86, height: 57 },
   { name: "Bapuji", rest: "Institute of Engineering and Technology", src: "/logos/emblems/bapuji.webp", width: 135, height: 150 },
   { name: "Sir M. Visvesvaraya", rest: "Institute of Technology", src: "/logos/emblems/sir-m-visvesvaraya.webp", width: 89, height: 82 },
   { name: "Sapthagiri NPS", rest: "University", src: "/logos/emblems/sapthagiri-nps.webp", width: 91, height: 122 },
@@ -233,10 +232,12 @@ export const collegeLogos = [
   { name: "Presidency University", src: "/logos/ticker/presidency-university.webp", width: 244, height: 41 },
   { name: "JSSATE Bengaluru", src: "/logos/ticker/jssate-bengaluru.webp", width: 158, height: 60 },
   { name: "Sai Vidya Institute of Technology", src: "/logos/ticker/sai-vidya.webp", width: 208, height: 48 },
+  { name: "Channabasaveshwara Institute of Technology", src: "/logos/ticker/channabasaveshwara.webp", width: 300, height: 34 },
   { name: "New Horizon College of Engineering", src: "/logos/ticker/new-horizon.webp", width: 254, height: 39 },
   { name: "O.P. Jindal University", src: "/logos/ticker/op-jindal-university.webp", width: 125, height: 60 },
   { name: "Dayananda Sagar College of Engineering", src: "/logos/ticker/dayananda-sagar.webp", width: 245, height: 39 },
   { name: "Bangalore Technological Institute", src: "/logos/ticker/bangalore-technological-institute.webp", width: 304, height: 33 },
+  { name: "Sapthagiri College of Engineering", src: "/logos/ticker/sapthagiri-engineering.webp", width: 57, height: 60 },
   { name: "Bapuji Institute of Engineering and Technology", src: "/logos/ticker/bapuji.webp", width: 54, height: 60 },
   { name: "Sir M. Visvesvaraya Institute of Technology", src: "/logos/ticker/sir-m-visvesvaraya.webp", width: 292, height: 33 },
   { name: "Sapthagiri NPS University", src: "/logos/ticker/sapthagiri-nps.webp", width: 200, height: 49 },
