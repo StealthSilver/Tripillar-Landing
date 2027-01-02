@@ -1,11 +1,13 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { LMS_URL, nav } from "@/lib/site";
 import { Cube } from "./Block";
 import { ArrowRight } from "./icons";
+import { SETTLE } from "./Motion";
 
 type NavGroup = (typeof nav)[number];
 
@@ -28,8 +30,17 @@ function NewTabArrow({ className = "" }: { className?: string }) {
   );
 }
 
-const desktopItem =
-  "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-current/10";
+/** The menu drops in with its links just behind it, and leaves faster than it came. */
+const menu = {
+  open: { opacity: 1, y: 0, visibility: "visible", transition: { duration: 0.28, ease: SETTLE, staggerChildren: 0.035 } },
+  closed: { opacity: 0, y: -8, transition: { duration: 0.14, ease: "easeIn" }, transitionEnd: { visibility: "hidden" } },
+} as const;
+const menuItem = {
+  open: { opacity: 1, y: 0, transition: { duration: 0.3, ease: SETTLE } },
+  closed: { opacity: 0, y: -6, transition: { duration: 0.14 } },
+} as const;
+
+const desktopItem = "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-current/10";
 
 function Dropdown({ group }: { group: NavGroup }) {
   const [open, setOpen] = useState(false);
@@ -88,17 +99,12 @@ function Dropdown({ group }: { group: NavGroup }) {
       </button>
 
       {/* The top padding bridges the gap, so the menu stays open as the mouse moves into it. */}
-      <div
-        id={id}
-        className={`absolute left-0 top-full w-60 pt-[0.8125rem] transition-[opacity,translate,visibility] duration-150 motion-reduce:transition-none ${
-          open ? "" : "invisible -translate-y-1 opacity-0"
-        }`}
-      >
+      <m.div id={id} variants={menu} initial={false} animate={open ? "open" : "closed"} className="absolute left-0 top-full w-60 pt-[0.8125rem]">
         {/* Hangs from the navbar's bottom line. */}
         <div className="overflow-hidden rounded-b-xl border border-t-0 border-ink/12 bg-white shadow-[0_24px_48px_-20px_rgb(28_13_17/0.25)]">
           <ul className="divide-y divide-ink/10">
             {group.items.map((item) => (
-              <li key={item.label}>
+              <m.li key={item.label} variants={menuItem}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
@@ -108,11 +114,11 @@ function Dropdown({ group }: { group: NavGroup }) {
                   {item.label}
                   <ArrowRight className="ml-auto size-4! -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none" />
                 </Link>
-              </li>
+              </m.li>
             ))}
           </ul>
         </div>
-      </div>
+      </m.div>
     </li>
   );
 }
@@ -127,7 +133,11 @@ const mobileRow = "flex w-full items-center justify-between py-3.5 text-lg font-
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const scrolled = useSyncExternalStore(onScroll, () => scrollY > 32, () => false);
+  const scrolled = useSyncExternalStore(
+    onScroll,
+    () => scrollY > 32,
+    () => false,
+  );
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -142,7 +152,7 @@ export function Navbar() {
   return (
     <header
       // Clear over the top of the page, then white once the page moves under it.
-      className={`fixed inset-x-0 top-0 z-50 border-b border-ink/12 transition-colors duration-300 motion-reduce:transition-none ${
+      className={`navbar fixed inset-x-0 top-0 z-50 border-b border-ink/12 transition-colors duration-300 motion-reduce:transition-none ${
         scrolled || open ? "bg-white" : ""
       }`}
     >
@@ -195,41 +205,47 @@ export function Navbar() {
         </div>
       </div>
 
-      <nav
-        id="mobile-menu"
-        aria-label="Main"
-        hidden={!open}
-        className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-ink/10 px-4 py-2 sm:px-8 lg:hidden"
-      >
-        <ul className="divide-y divide-ink/10">
-          {nav.map((group) => (
-            <li key={group.label}>
-              <details name="mobile-menu" className="group">
-                <summary className={`${mobileRow} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-                  {group.label}
-                  <Chevron className="size-4! transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-                </summary>
-                <ul className="pb-3">
-                  {group.items.map((item) => (
-                    <li key={item.label}>
-                      <Link href={item.href} onClick={() => setOpen(false)} className="flex items-center gap-2.5 py-2.5">
-                        <Cube color={item.color} className="size-5" />
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-          ))}
-          <li>
-            <a href={LMS_URL} target="_blank" rel="noopener" className={mobileRow}>
-              LMS login
-              <NewTabArrow className="size-3.5" />
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <AnimatePresence>
+        {open && (
+          <m.nav
+            id="mobile-menu"
+            aria-label="Main"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1, transition: { duration: 0.38, ease: SETTLE } }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.22, ease: "easeIn" } }}
+            className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-ink/10 px-4 sm:px-8 lg:hidden"
+          >
+            <ul className="divide-y divide-ink/10 py-2">
+              {nav.map((group) => (
+                <li key={group.label}>
+                  <details name="mobile-menu" className="group">
+                    <summary className={`${mobileRow} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                      {group.label}
+                      <Chevron className="size-4! transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                    </summary>
+                    <ul className="pb-3">
+                      {group.items.map((item) => (
+                        <li key={item.label}>
+                          <Link href={item.href} onClick={() => setOpen(false)} className="flex items-center gap-2.5 py-2.5">
+                            <Cube color={item.color} className="size-5" />
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+              <li>
+                <a href={LMS_URL} target="_blank" rel="noopener" className={mobileRow}>
+                  LMS login
+                  <NewTabArrow className="size-3.5" />
+                </a>
+              </li>
+            </ul>
+          </m.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

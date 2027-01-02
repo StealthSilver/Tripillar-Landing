@@ -55,17 +55,16 @@ function shaft(radius: number, height: number) {
 /** Draws the monument into `stage`, with one of `colors` for each pillar. Returns a clean-up function. */
 export function mountMonument(stage: HTMLElement, colors: string[]) {
   const three = createStage(stage, VIEW);
-  const { scene, camera, renderer, still, pointer, keep, paint, shade, addMesh } = three;
+  const { scene, camera, renderer, still, pointer, keep, paint, addMesh, addGround } = three;
   const font = getComputedStyle(document.body).fontFamily;
 
   const monument = new THREE.Group();
   scene.add(monument);
 
   const cream = paint("#fffaf5");
-  const tints = colors.map((color) => paint(color, 0.22));
-  for (const material of [cream, ...tints]) material.transparent = false;
+  const tints = colors.map((color) => paint(color, 0.08));
 
-  const lathe = (points: THREE.Vector2[], foot: string) => shade(new THREE.LatheGeometry(points, 128), foot);
+  const lathe = (points: THREE.Vector2[]) => keep(new THREE.LatheGeometry(points, 128));
 
   /** Words running right round the edge of a disc. */
   const inscribe = (disc: THREE.Object3D, radius: number, height: number, words: string[], size: number) => {
@@ -95,14 +94,14 @@ export function mountMonument(stage: HTMLElement, colors: string[]) {
   };
 
   // The plinth. The words go round twice, so there is always one in view.
-  const steps = STEPS.map(({ radius, height }) => addMesh(lathe(outline(radius, height - 0.02), "#ffe9d8"), cream, monument));
+  const steps = STEPS.map(({ radius, height }) => addMesh(lathe(outline(radius, height - 0.02)), cream, monument));
   inscribe(steps[0], STEPS[0].radius, STEPS[0].height, [...WORDS, ...WORDS], 62);
 
   // The pillars
   const { radius, height, spread } = COLUMN;
-  const foot = lathe(outline(radius * 1.42, 0.17, 0.07), "#ffe4cf");
-  const collar = lathe(outline(radius * 1.2, 0.13, 0.06), "#ffe4cf");
-  const body = shade(shaft(radius, height - 0.4), "#d8d2d6");
+  const foot = lathe(outline(radius * 1.42, 0.17, 0.07));
+  const collar = lathe(outline(radius * 1.2, 0.13, 0.06));
+  const body = keep(shaft(radius, height - 0.4));
   const columns = tints.map((tint, i) => {
     const column = new THREE.Group();
     const angle = (i / 3) * Math.PI * 2 + Math.PI / 2;
@@ -118,28 +117,12 @@ export function mountMonument(stage: HTMLElement, colors: string[]) {
 
   // The roof
   const roof = new THREE.Group();
-  const slabs = ROOF.map(({ radius, height }) => addMesh(lathe(outline(radius, height - 0.02), "#ffe9d8"), cream, roof));
+  const slabs = ROOF.map(({ radius, height }) => addMesh(lathe(outline(radius, height - 0.02)), cream, roof));
   slabs[1].position.y = ROOF[0].height;
   inscribe(slabs[0], ROOF[0].radius, ROOF[0].height, Array(4).fill("Tripillar"), 84);
   monument.add(roof);
 
-  // A soft shadow on the ground
-  const groundMap = keep(
-    canvasTexture(512, 512, (c) => {
-      const fade = c.createRadialGradient(256, 256, 150, 256, 256, 256);
-      fade.addColorStop(0, "rgba(122,62,24,.4)");
-      fade.addColorStop(1, "rgba(122,62,24,0)");
-      c.fillStyle = fade;
-      c.fillRect(0, 0, 512, 512);
-    }),
-  );
-  const ground = new THREE.Mesh(
-    keep(new THREE.PlaneGeometry(7, 7)),
-    keep(new THREE.MeshBasicMaterial({ map: groundMap, transparent: true, depthWrite: false, toneMapped: false })),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.01;
-  scene.add(ground);
+  addGround(5.1, 5.1, -0.01, 1);
 
   let lean = 0;
   const landed = (seconds: number, start: number) => outQuint(clamp((seconds - start) / DROP));

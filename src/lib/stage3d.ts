@@ -1,14 +1,12 @@
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-/** What the hero tower and the closing monument share: light, materials, camera and the animation loop. */
-
-/** The hairline left between neighbouring blocks. */
-export const GAP = 0.03;
+/** The studio every 3D object on the site is shown in: soft light, one satin finish, the camera and the animation loop. */
 
 export const clamp = (v: number) => Math.min(1, Math.max(0, v));
 export const outQuint = (v: number) => 1 - (1 - v) ** 5;
-export const inOut = (v: number) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2);
+/** Settles with the smallest overshoot. */
+export const outBack = (v: number) => 1 + 2.1 * (v - 1) ** 3 + 1.1 * (v - 1) ** 2;
 export const smooth = (v: number) => v * v * (3 - 2 * v);
 
 export function canvasTexture(width: number, height: number, draw: (c: CanvasRenderingContext2D) => void) {
@@ -23,8 +21,31 @@ export function canvasTexture(width: number, height: number, draw: (c: CanvasRen
   return texture;
 }
 
-/** The size the camera must fit, in scene units, and the direction it looks from. */
-type View = { fov: number; width: number; height: number; centre: number; yaw: number; pitch: number };
+/** The size the camera must fit, in scene units, and the direction it looks from. Read again on every resize. */
+export type View = { fov: number; width: number; height: number; centre: number; yaw: number; pitch: number };
+
+/** Sets a view to what it takes to see everything in `root`, with a margin. */
+export function frame(view: View, root: THREE.Object3D, margin = 1.14) {
+  const [yawSin, yawCos, pitchSin, pitchCos] = [Math.sin(view.yaw), Math.cos(view.yaw), Math.sin(view.pitch), Math.cos(view.pitch)];
+  const right = new THREE.Vector3(yawCos, 0, -yawSin);
+  const up = new THREE.Vector3(-yawSin * pitchSin, pitchCos, -yawCos * pitchSin);
+  const seen = new THREE.Box2();
+  const corner = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  root.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    object.geometry.computeBoundingBox();
+    const { min, max } = object.geometry.boundingBox as THREE.Box3;
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(object.matrixWorld);
+      seen.expandByPoint(new THREE.Vector2(corner.dot(right), corner.dot(up)));
+    }
+  });
+  const size = seen.getSize(new THREE.Vector2());
+  view.width = size.x * margin;
+  view.height = size.y * margin;
+  view.centre = (seen.min.y + seen.max.y) / 2 / pitchCos;
+}
 
 export function createStage(stage: HTMLElement, view: View) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,63 +54,75 @@ export function createStage(stage: HTMLElement, view: View) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
+  // Keeps the brand colours true while bright edges roll off softly.
+  renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
   stage.append(renderer.domElement);
 
   const scene = new THREE.Scene();
+  const studio = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const surroundings = studio.fromScene(room, 0.05);
+  room.dispose();
+  studio.dispose();
+  scene.environment = surroundings.texture;
+  scene.environmentIntensity = 0.5;
   // Warm light all round, so the shaded sides stay peach instead of turning grey.
-  scene.add(new THREE.HemisphereLight("#fff8f0", "#ffc08c", 2.25));
-  const sun = new THREE.DirectionalLight("#fff6ee", 1.0);
-  sun.position.set(-3.2, 9, 2.6);
+  scene.add(new THREE.HemisphereLight("#fffaf5", "#ffc79a", 1.25));
+  const sun = new THREE.DirectionalLight("#fff4ea", 1.75);
+  sun.position.set(-3.6, 9, 4.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.radius = 7;
+  sun.shadow.radius = 6;
   sun.shadow.blurSamples = 20;
-  sun.shadow.bias = -0.0004;
+  sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -5, near: 1, far: 20 });
-  const front = new THREE.DirectionalLight("#fff0e2", 0.85);
-  front.position.set(-1, 1, 6);
-  scene.add(sun, front);
+  scene.add(sun);
 
-  const disposables: { dispose: () => void }[] = [renderer, sun.shadow];
+  const disposables: { dispose: () => void }[] = [surroundings, sun.shadow, renderer];
   const keep = <T extends { dispose: () => void }>(item: T) => {
     disposables.push(item);
     return item;
   };
-  /** `glow` lifts strong colours, which the warm light would otherwise dull. */
-  const paint = (color: string, glow = 0) =>
-    keep(new THREE.MeshPhysicalMaterial({ color, emissive: color, emissiveIntensity: glow, vertexColors: true, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.4, transparent: true }));
-  /** Colours a shape so that it deepens towards its foot. `glow` lightens chosen points. */
-  const shade = <T extends THREE.BufferGeometry>(geometry: T, foot: string, glow?: (i: number) => number) => {
-    geometry.computeBoundingBox();
-    const { min, max } = geometry.boundingBox!;
-    const { position } = geometry.attributes;
-    const low = new THREE.Color(foot);
-    const white = new THREE.Color("#fff");
-    const colour = new THREE.Color();
-    const colours = new Float32Array(position.count * 3);
-    for (let i = 0; i < position.count; i++) {
-      colour.lerpColors(low, white, (position.getY(i) - min.y) / (max.y - min.y));
-      if (glow) colour.multiplyScalar(glow(i));
-      colour.toArray(colours, i * 3);
-    }
-    geometry.setAttribute("color", new THREE.BufferAttribute(colours, 3));
-    return keep(geometry);
-  };
-  /** A rounded block that catches the light along its edges. */
-  const blockGeometry = (w: number, h: number, d: number, radius: number, foot: string) => {
-    const geometry = new RoundedBoxGeometry(w - GAP, h - GAP, d - GAP, 5, radius);
-    const { normal } = geometry.attributes;
-    return shade(geometry, foot, (i) => {
-      const flat = Math.max(Math.abs(normal.getX(i)), Math.abs(normal.getY(i)), Math.abs(normal.getZ(i)));
-      return 1 + (1 - flat) * 1.1;
-    });
-  };
+  /** The satin finish. `glow` lifts strong colours, which the warm light would otherwise dull. */
+  const paint = (color: string | THREE.Color, glow = 0) =>
+    keep(
+      new THREE.MeshPhysicalMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: glow,
+        roughness: 0.48,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.35,
+      }),
+    );
   const addMesh = (geometry: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D) => {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = mesh.receiveShadow = true;
     parent.add(mesh);
     return mesh;
+  };
+  /** A soft shadow on the ground, so nothing floats. `round` is how round its corners are, from 0 to 1. */
+  const addGround = (width: number, depth: number, y: number, round = 0.3, strength = 0.42) => {
+    const map = keep(
+      canvasTexture(512, 512, (c) => {
+        // Only the blurred shadow lands on the canvas; the shape itself is drawn outside it.
+        c.shadowColor = `rgba(122,62,24,${strength})`;
+        c.shadowBlur = 60;
+        c.shadowOffsetX = 1024;
+        c.beginPath();
+        c.roundRect(116 - 1024, 116, 280, 280, round * 140);
+        c.fill();
+      }),
+    );
+    const ground = new THREE.Mesh(
+      keep(new THREE.PlaneGeometry((width * 512) / 280, (depth * 512) / 280)),
+      keep(new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false })),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = y;
+    scene.add(ground);
+    return ground;
   };
 
   const camera = new THREE.PerspectiveCamera(view.fov, 1, 1, 90);
@@ -157,5 +190,5 @@ export function createStage(stage: HTMLElement, view: View) {
     };
   };
 
-  return { scene, camera, renderer, still, pointer, keep, paint, shade, blockGeometry, addMesh, run };
+  return { scene, camera, renderer, still, pointer, keep, paint, addMesh, addGround, run };
 }

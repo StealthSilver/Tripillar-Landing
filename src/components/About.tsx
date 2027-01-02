@@ -1,4 +1,5 @@
 import { Steps } from "./AboutParts";
+import { Reveal } from "./Motion";
 import { Subject } from "./Subject";
 import { about } from "@/lib/site";
 
@@ -57,12 +58,12 @@ export function About() {
         </svg>
       </div>
 
-      <div className="px-4 py-10 text-center sm:px-8 lg:py-14">
+      <Reveal className="px-4 py-10 text-center sm:px-8 lg:py-14">
         <h3 className="statement">
           Then we bring <strong>companies to campus</strong>
         </h3>
         <p className="mx-auto mt-6 max-w-[46ch] text-lg leading-relaxed text-ink/75">{about.placement}</p>
-      </div>
+      </Reveal>
       <div aria-hidden className="relative mx-auto h-20 lg:h-16">
         <span className="thread absolute inset-y-0 left-1/2 w-px overflow-hidden" />
       </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { about } from "@/lib/site";
-import { Pillars } from "./Pillars";
+import { Art } from "./Art";
 
 /** The 3D pillars in the closing section. Loaded just before they scroll into view. */
 export function Monument({ className = "" }: { className?: string }) {
@@ -41,8 +41,8 @@ export function Monument({ className = "" }: { className?: string }) {
 
   return (
     <div aria-hidden className={`pointer-events-none relative ${className}`}>
-      <div ref={stage} className="absolute inset-0">
-        {failed && <Pillars className="tower-fallback mx-auto h-full" />}
+      <div ref={stage} className="stage-3d absolute inset-0">
+        {failed && <Art name="monument" show="32rem" className="size-full" />}
       </div>
     </div>
   );

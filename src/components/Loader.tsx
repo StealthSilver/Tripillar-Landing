@@ -9,16 +9,12 @@ type Box = [x: number, y: number, z: number, w: number, h: number, d: number];
 
 const H = 0.62;
 const bricks: Box[] = [
-  [0, -2 * H, 0, 3, H, 2],
-  [0, -2 * H, 2, 1.5, H, 1],
-  [1.5, -2 * H, 2, 1.5, H, 1],
-  [0, -H, 0, 2, H, 2],
-  [0, -H, 2, 2, H, 1],
-  [2, -H, 0, 1, H, 3],
+  [-0.35, -2 * H, -0.35, 3.7, H, 3.7],
+  [-0.15, -H, -0.15, 3.3, H, 3.3],
 ];
-const blocks: Box[] = [1, 2, 3].flatMap((count, i) => Array.from({ length: count }, (_, n): Box => [i, n * H, 2 - i, 1, H, 1]));
+const blocks: Box[] = [1, 2, 3].flatMap((count, i) => Array.from({ length: count }, (_, n): Box => [i + 0.08, n * H, 2.08 - i, 0.84, H, 0.84]));
 
-const colors = blocks.map(([pillar]) => about.steps[pillar].color);
+const colors = blocks.map(([x]) => about.steps[Math.floor(x)].color);
 
 const Boxes = ({ boxes, className, colors }: { boxes: Box[]; className: string; colors?: string[] }) =>
   boxes.map(([x, y, z, w, h, d], i) => (

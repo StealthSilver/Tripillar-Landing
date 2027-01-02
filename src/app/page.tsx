@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { Cta } from "@/components/Cta";
 import { Hero } from "@/components/Hero";
+import { Page } from "@/components/Page";
 import { Partners } from "@/components/Partners";
 import { Software } from "@/components/Software";
 import { Testimonials } from "@/components/Testimonials";
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({
 
 export default function Home() {
   return (
-    <main>
+    <Page>
       <Hero />
       <About />
       <Partners />
@@ -24,6 +25,6 @@ export default function Home() {
       <Software />
       <Testimonials />
       <Cta />
-    </main>
+    </Page>
   );
 }

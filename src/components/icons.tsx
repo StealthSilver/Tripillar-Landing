@@ -8,6 +8,7 @@ export function ArrowRight({ className = "" }: { className?: string }) {
 
 const marks = {
   email: <path d="M3.500 5.500h17v13h-17zM4 6l8 7 8-7" />,
+  phone: <path d="M5 4h4l1.500 4.500L8 10.300a12 12 0 0 0 5.700 5.700l1.800-2.500L20 15v4a1.500 1.500 0 0 1-1.600 1.500A15.500 15.500 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z" />,
   instagram: (
     <>
       <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
