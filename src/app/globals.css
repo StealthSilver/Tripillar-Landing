@@ -21,6 +21,10 @@
   html {
     background: var(--color-cream);
     scroll-padding-top: 3.5rem;
+    /* Phones get everything a tenth smaller. Breakpoints don't depend on this. */
+    @variant max-sm {
+      font-size: 90%;
+    }
   }
   body {
     background: #fff;
@@ -88,6 +92,10 @@
   }
 }
 .hero-grid {
+  /* On phones the text fills the width, so the side lines and crosses would run through it. */
+  @variant max-sm {
+    display: none;
+  }
   border-inline: 1px solid var(--line);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='58'%3E%3Cpath d='M29 25v8M25 29h8' stroke='%231c0d11' stroke-opacity='.13'/%3E%3C/svg%3E")
     center top;
@@ -105,7 +113,10 @@
 .statement {
   margin-inline: auto;
   max-width: 11em;
-  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+  font-size: clamp(1.75rem, 0.9rem + 4.4vw, 2.25rem);
+  @variant sm {
+    font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
+  }
   font-weight: 350;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -119,20 +130,29 @@
 }
 .hero-title {
   margin-inline: 0;
-  font-size: clamp(2.75rem, 1.2rem + 4.2vw, 4.5rem);
+  font-size: clamp(2rem, 0.9rem + 5.4vw, 2.75rem);
+  @variant sm {
+    font-size: clamp(2.75rem, 1.2rem + 4.2vw, 4.5rem);
+  }
   line-height: 1.02;
 }
 /* Inner pages have longer titles, sized so each tone keeps to one line on large screens */
 .page-title {
   max-width: 12em;
-  font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3rem);
+  font-size: clamp(1.75rem, 0.9rem + 4.8vw, 2.5rem);
+  @variant sm {
+    font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3rem);
+  }
   /* Beside the 3D object, where there is less room at first */
   @variant lg {
     font-size: clamp(2.5rem, -0.6rem + 4.8vw, 3.625rem);
   }
 }
 .statement-lg {
-  font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem);
+  font-size: clamp(2rem, 0.9rem + 5.4vw, 2.75rem);
+  @variant sm {
+    font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem);
+  }
   line-height: 1.04;
 }
 /* A subject's pill, tinted with its own colour, --c */

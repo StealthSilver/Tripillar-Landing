@@ -4,7 +4,7 @@ import { useState } from "react";
 import { contact } from "@/lib/site";
 
 const field =
-  "mt-2 block min-h-12 w-full rounded-md border border-ink/50 bg-white px-4 py-2.5 text-base font-normal focus-visible:outline-offset-0";
+  "mt-2 block min-h-12 w-full rounded-md border border-ink/50 bg-white px-4 py-2.5 text-[max(1rem,16px)] font-normal focus-visible:outline-offset-0";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);

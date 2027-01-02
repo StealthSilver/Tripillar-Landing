@@ -75,7 +75,7 @@ export default function Page() {
             {contact.offices.map((office, i) => (
               <Reveal as="li" key={office.name} i={i} style={tint(officeColors[i])} className="step relative flex flex-col items-center rounded-3xl border px-6 pb-9 pt-12 text-center">
                 <Pill as="h3" name={office.name} color={officeColors[i]} />
-                <address className="text-2xl font-[350] not-italic leading-snug tracking-[-0.03em]">
+                <address className="text-[1.3125rem] sm:text-2xl font-[350] not-italic leading-snug tracking-[-0.03em]">
                   {office.lines.map((line) => (
                     <span key={line} className="block">
                       {line}

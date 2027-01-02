@@ -30,7 +30,7 @@ export function ServiceCard({
           <Cube color={service.color} className="size-5" />
           {service.label}
         </p>
-        <h3 className="mt-3 text-balance text-[1.75rem] font-[350] leading-[1.08] tracking-[-0.035em] lg:text-[2.125rem]">{service.cardTitle}</h3>
+        <h3 className="mt-3 text-balance text-[1.5rem] sm:text-[1.75rem] font-[350] leading-[1.08] tracking-[-0.035em] lg:text-[2.125rem]">{service.cardTitle}</h3>
         <p className="mt-3 max-w-[32ch] leading-relaxed text-ink/75">{service.summary}</p>
       </div>
       {children ?? (
