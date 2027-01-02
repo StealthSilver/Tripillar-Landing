@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: { minimumCacheTTL: 60 * 60 * 24 * 31 },
+  // Pictures in public are kept for a week and refreshed in the background, so later pages and visits don't fetch them again.
+  async headers() {
+    const headers = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }];
+    return ["/3d/:path*", "/logos/:path*"].map((source) => ({ source, headers }));
+  },
   async redirects() {
     return [
       ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true })),

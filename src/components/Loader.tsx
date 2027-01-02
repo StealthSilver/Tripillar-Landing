@@ -42,13 +42,13 @@ export function LoaderTower({ className = "" }: { className?: string }) {
   );
 }
 
-/** Covers the page on first load while the tower builds, then slides away. The timing is in globals.css. */
+/** Briefly covers the page on first load while the tower builds, then slides away. Shows once per visit. The timing is in globals.css. */
 export function Loader() {
   const [mounted, setMounted] = useState(true);
 
   // Removed only after the hero has finished, because its timing depends on the loader being there.
   useEffect(() => {
-    const timer = setTimeout(() => setMounted(false), 5000);
+    const timer = setTimeout(() => setMounted(false), 4000);
     return () => clearTimeout(timer);
   }, []);
 

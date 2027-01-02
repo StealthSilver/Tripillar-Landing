@@ -6,8 +6,8 @@ function Colleges({ copy = false }: { copy?: boolean }) {
     <ul aria-hidden={copy || undefined} className={`flex shrink-0 items-center ${copy ? "ticker-copy" : ""}`}>
       {collegeEmblems.map(({ name, rest, src, width, height }) => (
         <li key={src} className="flex shrink-0 items-center gap-3 px-5 sm:px-6">
-          {/* Already sized for the strip, and eager so none pop in as they scroll into view. */}
-          <Image src={src} alt="" width={width} height={height} unoptimized loading="eager" className="h-9 w-auto max-w-none sm:h-10" />
+          {/* Eager so none pop in as they scroll into view, but after everything that matters more. */}
+          <Image src={src} alt="" width={width} height={height} loading="eager" fetchPriority="low" className="h-9 w-auto max-w-none sm:h-10" />
           <span className="whitespace-nowrap leading-tight">
             <span className="block text-[0.9375rem] font-semibold tracking-tight">{name}</span>{" "}
             <span className="block text-xs text-ink/75">{rest}</span>
