@@ -4,8 +4,8 @@ import type { Heading, PagePath } from "./pages";
 
 export const contact = {
   email: "info@tripillar.org",
-  phone: "+91 84970 47833",
-  phoneHref: "tel:+918497047833",
+  phone: "+91 82778 58719",
+  phoneHref: "tel:+918277858719",
   offices: [
     { name: "Corporate office", lines: ["#33, Sai Lotus, RR Nagar", "Bangalore 560098"] },
     { name: "Head office", lines: ["#4/259, Sutihara Ram, Parihar", "Sitamarhi, Bihar 843331"] },
@@ -19,7 +19,7 @@ export const contact = {
 export const social = [
   { name: "Email", icon: "email", href: `mailto:${contact.email}`, color: "#dd4527" },
   { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/", color: "#d23c80" },
-  { name: "X", icon: "x", href: "https://x.com/", color: "#1c0d11" },
+  { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/", color: "#3b5998" },
   { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/", color: "#2f6fed" },
 ] as const;
 
@@ -162,6 +162,9 @@ export const nav: { label: string; color: string; items: { label: string; href: 
   },
 ];
 
+/** How many companies hire through Tripillar. They asked not to be named, so the site shows only the number, never names or logos. */
+export const companies = 57;
+
 /** The About section on the home page. */
 /** One colour each, for its pill and cube. */
 export type Subject = { name: string; color: string; text: string };
@@ -201,7 +204,7 @@ export const about = {
   numbers: [
     { value: "20", label: "partner colleges" },
     { value: "8", label: "cities across 4 states" },
-    { value: "57", label: "companies offering jobs and internships" },
+    { value: String(companies), label: "companies offering jobs and internships" },
     { value: "20+", label: "skill programs" },
   ],
 };
@@ -240,9 +243,6 @@ export const collegeLogos = [
   { name: "RNS Institute of Technology", src: "/logos/ticker/rns.webp", width: 185, height: 52 },
   { name: "Dr. Ambedkar Institute of Technology", src: "/logos/ticker/dr-ambedkar.webp", width: 268, height: 36 },
 ];
-
-/** PLACEHOLDERS. Replace with the real company names before launch. */
-export const industryPartners = Array.from({ length: 8 }, (_, i) => `Company ${i + 1}`);
 
 export const testimonials = [
   {
