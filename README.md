@@ -26,5 +26,5 @@ npm run dev
 ## Before launch
 
 - Have Tripillar check the new copy in `src/lib/pages.ts`, especially the step-by-step sections and the questions and answers.
-- The contact form opens the visitor's email app. Connect it to a form service to receive enquiries directly.
+- Add the password of the info@tripillar.org mailbox as `SMTP_PASSWORD`, here in `.env.local` and on the live site, so the contact form can send. `.env.example` explains each setting, and `src/app/contact/actions.ts` does the sending.
 - Replace the Instagram, Facebook and LinkedIn addresses in `social` (`src/lib/site.ts`). They open each network's front page, because the current site links to no profiles.

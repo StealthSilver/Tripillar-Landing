@@ -1,5 +1,5 @@
 import type { Heading, Item, Section } from "@/lib/pages";
-import { about, collegesWithoutLogo, partnerColors, type Scene } from "@/lib/site";
+import { about, partnerColors, type Scene } from "@/lib/site";
 import { Numbers, TowerCards } from "./AboutParts";
 import { Art } from "./Art";
 import { Cube } from "./Block";
@@ -188,7 +188,6 @@ function Body({ section, color, scene }: { section: Exclude<Section, { kind: "te
           <Line className="mt-10 h-20 lg:mt-12 lg:h-24" />
           <Panel name="College partners" color={partnerColors.college} text="20 colleges in 8 cities train their students with us">
             <CollegeLogos />
-            <p className="mt-6 text-balance text-center text-ink/75">Also with us: {collegesWithoutLogo.join(", ")}</p>
           </Panel>
           <Numbers />
         </>
