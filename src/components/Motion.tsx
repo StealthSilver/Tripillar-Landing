@@ -15,34 +15,56 @@ export function MotionRoot({ children }: { children: React.ReactNode }) {
   );
 }
 
-const tags = { div: m.div, li: m.li };
-
-/** Rises into place the first time it scrolls into view. `i` is its place in a group: each waits a little for the one before. */
+/**
+ * Rises into place the first time it scrolls into view. `i` is its place in a group: each waits a little for the one before.
+ * It is visible until scripts run, and only what is still below the screen by then is hidden, so nothing waits for a script.
+ */
 export function Reveal({
-  as = "div",
+  as: Tag = "div",
   i = 0,
   className,
   style,
   children,
 }: {
-  as?: keyof typeof tags;
+  as?: "div" | "li";
   i?: number;
   className?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
 }) {
-  const Tag = tags[as];
-  const delay = i * 0.08;
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || reduced) return;
+    const delay = i * 0.06;
+    let hidden = false;
+    let rising: { stop: () => void }[] = [];
+    const seen = new IntersectionObserver(([entry]) => {
+      const below = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+      if (below) {
+        if (!hidden) element.style.opacity = "0";
+        hidden = true;
+        return;
+      }
+      seen.disconnect();
+      if (!hidden) return;
+      rising = [
+        animate(element, { y: [20, 0] }, { duration: 0.6, ease: SETTLE, delay }),
+        animate(element, { opacity: [0, 1] }, { duration: 0.35, ease: "easeOut", delay }),
+      ];
+    });
+    seen.observe(element);
+    return () => {
+      seen.disconnect();
+      rising.forEach((animation) => animation.stop());
+      element.style.opacity = element.style.transform = "";
+    };
+  }, [i, reduced]);
+
   return (
-    <Tag
-      data-reveal
-      className={className}
-      style={style}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ y: { duration: 0.8, ease: SETTLE, delay }, opacity: { duration: 0.4, ease: "easeOut", delay } }}
-    >
+    <Tag ref={ref as React.Ref<never>} className={className} style={style}>
       {children}
     </Tag>
   );

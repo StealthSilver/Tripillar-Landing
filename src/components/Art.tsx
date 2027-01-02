@@ -18,7 +18,7 @@ const sizes = {
 
 export type ArtName = Scene | Exclude<keyof typeof sizes, "scene" | "blocks"> | `blocks-${number}-${string}`;
 
-export function Art({ name, className = "", show = "20rem" }: { name: ArtName; className?: string; /** Widest it is shown */ show?: string }) {
+export function Art({ name, className = "", show = "20rem", eager = false }: { name: ArtName; className?: string; /** Widest it is shown */ show?: string; eager?: boolean }) {
   const { width, height } = name.startsWith("blocks") ? sizes.blocks : (sizes[name as keyof typeof sizes] ?? sizes.scene);
-  return <Image src={`/3d/${name}.webp`} alt="" width={width} height={height} sizes={show} className={`object-contain ${className}`} />;
+  return <Image src={`/3d/${name}.webp`} alt="" width={width} height={height} sizes={show} loading={eager ? "eager" : "lazy"} className={`object-contain ${className}`} />;
 }

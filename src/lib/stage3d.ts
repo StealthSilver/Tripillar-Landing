@@ -21,6 +21,9 @@ export function canvasTexture(width: number, height: number, draw: (c: CanvasRen
   return texture;
 }
 
+/** A time by which every object has long been built, and the turning one faces the front again. */
+const BUILT = (2 * Math.PI) / 0.16;
+
 /** The size the camera must fit, in scene units, and the direction it looks from. Read again on every resize. */
 export type View = { fov: number; width: number; height: number; centre: number; yaw: number; pitch: number };
 
@@ -72,8 +75,10 @@ export function createStage(stage: HTMLElement, view: View) {
   const sun = new THREE.DirectionalLight("#fff4ea", 1.75);
   sun.position.set(-3.6, 9, 4.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.radius = 6;
+  // Phones show the objects small, where a quarter of the shadow detail looks the same.
+  const detail = Math.min(innerWidth, innerHeight) < 700 ? 1024 : 2048;
+  sun.shadow.mapSize.set(detail, detail);
+  sun.shadow.radius = detail / 340;
   sun.shadow.blurSamples = 20;
   sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -5, near: 1, far: 20 });
@@ -145,11 +150,15 @@ export function createStage(stage: HTMLElement, view: View) {
   /** Where the mouse is, from -1 to 1 each way. */
   const pointer = { x: 0, y: 0 };
 
-  /** Calls `draw` on every frame while the stage is on screen. Returns a clean-up function. */
+  /**
+   * Calls `draw` on every frame while the stage is on screen. Returns a clean-up function.
+   * If the still from Live.tsx is already showing, the object starts out built and fades in over it.
+   */
   const run = (draw: (seconds: number) => void, delay = 0) => {
     let frame = 0;
     let last = 0;
     let elapsed = -delay;
+    let stopped = false;
     const tick = (now: number) => {
       elapsed += Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -176,11 +185,21 @@ export function createStage(stage: HTMLElement, view: View) {
     const visibility = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
 
     resize();
-    sizes.observe(stage);
-    visibility.observe(stage);
+    // The shaders compile in the background where the browser can, so the page doesn't freeze while they do.
+    const begin = () => {
+      if (stopped) return;
+      const picture = stage.parentElement?.querySelector("[data-still]");
+      const seen = picture && Number(getComputedStyle(picture).opacity) > 0.05;
+      if (seen) elapsed = BUILT;
+      stage.dataset.live = seen ? "fade" : "build";
+      sizes.observe(stage);
+      visibility.observe(stage);
+    };
+    renderer.compileAsync(scene, camera).then(begin, begin);
     if (!still) addEventListener("pointermove", onPointer, { passive: true });
 
     return () => {
+      stopped = true;
       stop();
       sizes.disconnect();
       visibility.disconnect();
