@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { about, collegeLogos, companies, partnerColors } from "@/lib/site";
-import { Cube } from "./Block";
+import { collegeLogos, companies, partnerColors } from "@/lib/site";
 import { ButtonLink } from "./ButtonLink";
+import { CompanyCubes } from "./CompanyCubes";
 import { Reveal } from "./Motion";
 import { Line, Pill } from "./Threads";
 
@@ -87,12 +87,7 @@ export function Partners() {
         href="/partners/industry"
         link="Partner as a company"
       >
-        {/* One cube for each company, which stay unnamed. */}
-        <div aria-hidden className="mt-9 flex max-w-[17.5rem] flex-wrap justify-center gap-1.5 sm:max-w-[30rem] sm:gap-2 lg:mt-11 lg:max-w-[56rem] lg:gap-2.5">
-          {Array.from({ length: companies }, (_, i) => (
-            <Cube key={i} color={about.subjects[(i * 7 + Math.floor(i / 19) * 5) % about.subjects.length].color} className="size-5.5 sm:size-7 lg:size-9" />
-          ))}
-        </div>
+        <CompanyCubes />
       </Panel>
     </section>
   );

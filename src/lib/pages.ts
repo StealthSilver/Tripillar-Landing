@@ -23,6 +23,8 @@ export type Section =
   | ({ kind: "subjects" } & Intro)
   /** College logos, with the partner numbers underneath. */
   | ({ kind: "colleges" } & Intro)
+  /** How many companies there are, as a tower of cubes that builds itself. */
+  | ({ kind: "companies" } & Intro)
   | { kind: "testimonials" }
   | { kind: "faq"; items: { question: string; answer: string }[] };
 
@@ -454,6 +456,10 @@ export const pages = {
 
   "/partners/industry": [
     {
+      kind: "companies",
+      title: ["You will be", "in good company"],
+    },
+    {
       kind: "cards",
       columns: 4,
       title: ["Four ways", "to work with us"],
@@ -490,10 +496,6 @@ export const pages = {
       kind: "subjects",
       title: ["Skills our students", "are learning"],
       intro: "Select a subject to see what it covers.",
-    },
-    {
-      kind: "colleges",
-      title: ["Where you will", "meet them"],
     },
     {
       kind: "faq",

@@ -90,10 +90,10 @@ export function Leave({ className, children }: { className?: string; children: R
   );
 }
 
-/** A number that counts up once, when it is first seen. The page holds the final value from the start. */
+/** A number that counts up once, when it is first seen, and slows down as it nears the end. The page holds the final value from the start. */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const seen = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduced = useReducedMotion();
   useEffect(() => {
     const element = ref.current;
@@ -101,8 +101,9 @@ export function CountUp({ value }: { value: string }) {
     const end = parseInt(value);
     const unit = value.slice(String(end).length);
     const counting = animate(0, end, {
-      duration: 1.1,
-      ease: SETTLE,
+      duration: 3,
+      // Gentler than SETTLE, which would reach the last number well before the end.
+      ease: (t) => 1 - (1 - t) ** 2.2,
       onUpdate: (n) => {
         element.textContent = Math.round(n) + unit;
       },

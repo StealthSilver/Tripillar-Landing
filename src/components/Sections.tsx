@@ -1,8 +1,9 @@
 import type { Heading, Item, Section } from "@/lib/pages";
-import { about, partnerColors, type Scene } from "@/lib/site";
+import { about, companies, partnerColors, type Scene } from "@/lib/site";
 import { Numbers, TowerCards } from "./AboutParts";
 import { Art } from "./Art";
 import { Cube } from "./Block";
+import { CompanyTower } from "./CompanyTower";
 import { Reveal } from "./Motion";
 import { CollegeLogos, Panel } from "./Partners";
 import { Subject } from "./Subject";
@@ -190,6 +191,15 @@ function Body({ section, color, scene }: { section: Exclude<Section, { kind: "te
             <CollegeLogos />
           </Panel>
           <Numbers />
+        </>
+      );
+    case "companies":
+      return (
+        <>
+          <Line className="mt-10 h-20 lg:mt-12 lg:h-24" />
+          <Panel name="Industry partners" color={partnerColors.industry} value={companies} text="companies offer our students jobs and internships">
+            <CompanyTower />
+          </Panel>
         </>
       );
   }

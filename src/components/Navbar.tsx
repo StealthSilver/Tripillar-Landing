@@ -3,6 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { LMS_URL, nav } from "@/lib/site";
 import { Cube } from "./Block";
@@ -40,9 +41,15 @@ const menuItem = {
   closed: { opacity: 0, y: -6, transition: { duration: 0.14 } },
 } as const;
 
+/** The entry for the page being shown, if it is in this group */
+const currentIn = (group: NavGroup, path: string) => group.items.find((item) => item.href === path);
+
+const tint = (color?: string) => (color ? ({ "--c": color } as React.CSSProperties) : undefined);
+
 const desktopItem = "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-current/10";
 
-function Dropdown({ group }: { group: NavGroup }) {
+function Dropdown({ group, path }: { group: NavGroup; path: string }) {
+  const current = currentIn(group, path);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -92,9 +99,11 @@ function Dropdown({ group }: { group: NavGroup }) {
         aria-controls={id}
         // Hover has already opened it for a mouse, so a mouse click must not close it again.
         onClick={(e) => setOpen(e.detail !== 0 && hovering.current ? true : !open)}
-        className={`${desktopItem} ${open ? "bg-current/10" : ""}`}
+        style={tint(current?.color)}
+        className={`${desktopItem} ${current ? "nav-current" : open ? "bg-current/10" : ""}`}
       >
         {group.label}
+        {current && <span className="sr-only">(current section)</span>}
         <Chevron className={`transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
 
@@ -108,7 +117,9 @@ function Dropdown({ group }: { group: NavGroup }) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center gap-2.5 px-4 py-3 text-sm transition-colors hover:bg-cream focus-visible:-outline-offset-2"
+                  aria-current={item === current ? "page" : undefined}
+                  style={tint(item.color)}
+                  className={`group flex items-center gap-2.5 px-4 py-3 text-sm transition-colors focus-visible:-outline-offset-2 ${item === current ? "nav-current-item" : "hover:bg-cream"}`}
                 >
                   <Cube color={item.color} className="size-4.5" />
                   {item.label}
@@ -131,6 +142,7 @@ const onScroll = (notify: () => void) => {
 const mobileRow = "flex w-full items-center justify-between py-3.5 text-lg font-medium";
 
 export function Navbar() {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const scrolled = useSyncExternalStore(
@@ -164,7 +176,7 @@ export function Navbar() {
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex gap-1">
             {nav.map((group) => (
-              <Dropdown key={group.label} group={group} />
+              <Dropdown key={group.label} group={group} path={path} />
             ))}
           </ul>
         </nav>
@@ -182,7 +194,8 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="inline-flex h-9 items-center rounded-md bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-ink/85 lg:h-8.5"
+            aria-current={path === "/contact" ? "page" : undefined}
+            className="relative inline-flex h-9 items-center rounded-md bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-ink/85 aria-[current]:after:absolute aria-[current]:after:inset-x-0 aria-[current]:after:-bottom-[0.6875rem] aria-[current]:after:h-[3px] aria-[current]:after:bg-orange lg:h-8.5 lg:aria-[current]:after:-bottom-3"
           >
             Contact us
           </Link>
@@ -218,7 +231,7 @@ export function Navbar() {
             <ul className="divide-y divide-ink/10 py-2">
               {nav.map((group) => (
                 <li key={group.label}>
-                  <details name="mobile-menu" className="group">
+                  <details name="mobile-menu" open={Boolean(currentIn(group, path))} className="group">
                     <summary className={`${mobileRow} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                       {group.label}
                       <Chevron className="size-4! transition-transform group-open:rotate-180 motion-reduce:transition-none" />
@@ -226,7 +239,13 @@ export function Navbar() {
                     <ul className="pb-3">
                       {group.items.map((item) => (
                         <li key={item.label}>
-                          <Link href={item.href} onClick={() => setOpen(false)} className="flex items-center gap-2.5 py-2.5">
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            aria-current={item.href === path ? "page" : undefined}
+                            style={tint(item.color)}
+                            className={`-mx-2.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2.5 ${item.href === path ? "nav-current-item" : ""}`}
+                          >
                             <Cube color={item.color} className="size-5" />
                             {item.label}
                           </Link>
