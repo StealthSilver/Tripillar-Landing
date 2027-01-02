@@ -17,6 +17,7 @@ npm run dev
 - `src/lib/objects.ts`: the 3D object at the top of each inner page, one function per object, built from the shapes in `src/lib/shapes.ts`.
 - `src/lib/monument.ts`: the 3D pillars above the footer.
 - `src/lib/stage3d.ts`: the light, materials and camera every 3D object shares.
+- `public/og/`: the picture shown when each page is shared, 1200 x 630. Apps remember them by address, so give a changed picture a new file name.
 - `public/3d/`: stills of the same objects, used on the cards, and in place of the live objects until those are ready, on slow connections and when a browser has no WebGL. They do not update by themselves: if you change an object, save a new still of it. Browsers keep these and the logos for up to a month, so give a changed picture a new file name.
 - `src/stageshow/`: parts of the [stageshow](https://github.com/benjitaylor/skills) kit (MIT), copied unchanged. `SoftwareDemo.tsx` uses it for the small product window on the home page.
 - `src/app/globals.css`: colours, type sizes, buttons and the loader's timing.
