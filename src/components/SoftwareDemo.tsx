@@ -3,23 +3,40 @@
 import { Check } from "@/stageshow/parts/Check";
 import { Meter } from "@/stageshow/parts/Meter";
 import { Stage } from "@/stageshow/stage";
-import { Bar, Text, Window } from "@/stageshow/window";
+import { Text, Window } from "@/stageshow/window";
 import type { Act } from "@/stageshow/act";
+import { Cube } from "./Block";
 
 /**
- * A small product window for the custom software card: the five stages of a project, ticked off once as it scrolls in.
+ * A small product window for the custom software card. A system builds itself once as it scrolls in, one step for each
+ * stage of a project: empty slots, then a plan, colour, working parts, and live.
  * Built with the stageshow kit in src/stageshow. The stage names are those on the custom software page.
  */
 const stages = ["Understand", "Plan", "Design", "Build and test", "Launch"];
-const widths = [92, 64, 108, 78, 88];
+const parts = [
+  { name: "Enterprise systems", color: "#ea8a14" },
+  { name: "Cloud", color: "#2f6fed" },
+  { name: "AI", color: "#7a4be0" },
+  { name: "Connected devices", color: "#12927a" },
+];
+/** Each bar's height, and the height it moves to while the card is hovered, in percent */
+const bars = [
+  [38, 52],
+  [56, 44],
+  [47, 68],
+  [70, 58],
+  [60, 82],
+  [84, 72],
+  [76, 96],
+];
 
 type State = { done: number };
 
 async function play(act: Act<State>) {
-  await act.wait(700);
-  for (let done = 2; done <= stages.length; done++) {
+  await act.wait(600);
+  for (let done = 1; done <= stages.length; done++) {
     await act.set({ done });
-    await act.wait(620);
+    await act.wait(850);
   }
 }
 
@@ -28,45 +45,66 @@ export function SoftwareDemo({ color }: { color: string }) {
     <div aria-hidden className="software-demo">
       <Stage<State>
         width={660}
-        height={500}
-        compact={{ below: 480, width: 358, height: 340 }}
+        height={480}
+        compact={{ below: 480, width: 358, height: 350 }}
         fill
-        initial={{ done: 1 }}
+        initial={{ done: 0 }}
         poster={{ done: stages.length }}
         play="once"
         script={play}
         accent={color}
       >
-        {(state, _, layout) => (
-          <Window
-            title="Custom software"
-            className="demo-window"
-            sidebarWidth={168}
-            sidebar={
-              layout === "wide" ? (
-                <div className="demo-side">
-                  {[58, 74, 46, 66].map((w, i) => (
-                    <span key={w} data-on={i === 1 || undefined}>
-                      <Bar w={12} h={12} r={4} tone={i === 1 ? 4 : 2} />
-                      <Bar w={w} h={6} tone={i === 1 ? 4 : 2} />
-                    </span>
+        {({ done }, _, layout) => {
+          const live = done === stages.length;
+          return (
+            <Window
+              title="Your system"
+              className="demo-window"
+              sidebarWidth={176}
+              toolbar={
+                <span className="demo-status" data-live={live || undefined}>
+                  <i />
+                  {live ? "Live" : stages[done]}
+                </span>
+              }
+              sidebar={
+                layout === "wide" ? (
+                  <div className="demo-side">
+                    {stages.map((stage, i) => (
+                      <span key={stage} data-on={i === Math.min(done, stages.length - 1) || undefined} data-done={i < done || undefined}>
+                        <Check size={18} on={i < done} pending={i === done} />
+                        <Text>{stage}</Text>
+                      </span>
+                    ))}
+                  </div>
+                ) : undefined
+              }
+            >
+              <div className="demo-main" data-step={done} data-live={live || undefined}>
+                <Meter value={done / stages.length} />
+                <div className="demo-slot demo-chart" data-on={done >= 2 || undefined}>
+                  {bars.map(([h, hover], i) => (
+                    <i key={i} data-up={done >= 4 || undefined} style={{ "--h": `${h}%`, "--hover": `${hover}%`, "--i": i } as React.CSSProperties} />
                   ))}
                 </div>
-              ) : undefined
-            }
-          >
-            <div className="demo-list">
-              <Meter value={state.done / stages.length} />
-              {stages.map((stage, i) => (
-                <div key={stage} className="demo-row">
-                  <Check size={20} on={i < state.done} pending={i === state.done} />
-                  <Text>{stage}</Text>
-                  <Bar w={widths[i]} h={6} tone={2} />
+                <div className="demo-parts">
+                  {parts.map((part, i) => (
+                    <div
+                      key={part.name}
+                      className="demo-slot demo-part"
+                      data-on={done >= 2 || undefined}
+                      data-color={done >= 3 || undefined}
+                      style={{ "--p": part.color, "--i": i } as React.CSSProperties}
+                    >
+                      <Cube color="var(--part)" className="demo-cube" />
+                      <Text>{part.name}</Text>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Window>
-        )}
+              </div>
+            </Window>
+          );
+        }}
       </Stage>
     </div>
   );

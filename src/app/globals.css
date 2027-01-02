@@ -241,60 +241,285 @@
     opacity: 1;
   }
 }
-/* The product window on the custom software tile, from the stageshow kit. It runs off the tile's right and bottom edges. */
+/* The product window on the custom software tile, from the stageshow kit. It sits whole inside the tile. */
 .software-demo {
   margin-top: auto;
   .ss-stage {
-    overflow: hidden;
     background: transparent;
     font-family: inherit;
   }
+  /* A pool of the tile's colour for the white window to stand out from */
+  .ss-stage::before {
+    content: "";
+    position: absolute;
+    inset: 12% 0 -2%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 42%, transparent), transparent);
+  }
   .demo-window {
     position: absolute;
-    inset: 16px -40px -40px 32px;
+    inset: 4px 30px 32px;
+    [data-layout="compact"] & {
+      inset: 0 22px 24px;
+    }
     --ss-canvas: #fff;
     box-shadow:
-      0 0 0 1px rgb(28 13 17 / 0.07),
-      0 24px 48px -16px color-mix(in oklab, var(--c) 45%, transparent);
+      0 0 0 1px color-mix(in oklab, var(--c) 30%, transparent),
+      0 24px 44px -18px color-mix(in oklab, var(--c) 70%, #000);
+    transition:
+      translate 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+      box-shadow 0.5s;
+  }
+  .tile-link:hover & .demo-window {
+    translate: 0 -6px;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--c) 45%, transparent),
+      0 36px 56px -20px color-mix(in oklab, var(--c) 75%, #000);
+  }
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 99px;
+    padding: 3px 10px 3px 8px;
+    background: color-mix(in oklab, var(--c) 14%, #fff);
+    font-size: 12px;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--c) 55%, #000);
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+    i {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+    &[data-live] {
+      background: #dff3ea;
+      color: #0b6b58;
+    }
   }
   .demo-side {
     display: grid;
-    gap: 4px;
-    padding: 6px 8px;
-    span {
+    gap: 6px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(28 13 17 / 0.6);
+    span:has(> .ss-check) {
       display: flex;
       align-items: center;
-      gap: 8px;
-      border-radius: 7px;
-      padding: 8px;
+      gap: 9px;
+      border-radius: 8px;
+      padding: 9px 8px;
+      transition:
+        background-color 0.3s,
+        color 0.3s;
+    }
+    [data-done],
+    [data-on] {
+      color: var(--color-ink);
     }
     [data-on] {
-      background: rgb(28 13 17 / 0.05);
+      background: color-mix(in oklab, var(--c) 13%, #fff);
     }
   }
-  .demo-list {
-    padding: 18px 64px 16px 20px;
+  .demo-main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     height: 100%;
+    padding: 18px;
     background: #fff;
+    [data-layout="compact"] & {
+      gap: 10px;
+      padding: 14px;
+    }
   }
-  .demo-row {
+  /* Dashed while it is only an idea, solid once it is planned */
+  .demo-slot {
+    border: 1.5px dashed rgb(28 13 17 / 0.18);
+    border-radius: 10px;
+    transition:
+      border-color 0.4s,
+      background-color 0.4s;
+    transition-delay: calc(var(--i, 0) * 70ms);
+    &[data-on] {
+      border-style: solid;
+      border-color: rgb(28 13 17 / 0.1);
+    }
+  }
+  .demo-chart {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 16px 0;
+    [data-layout="compact"] & {
+      gap: 8px;
+      padding: 12px 12px 0;
+    }
+    i {
+      flex: 1;
+      height: 4px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(color-mix(in oklab, var(--c) 78%, #fff), var(--c));
+      opacity: 0;
+      transition:
+        height 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity 0.3s;
+      transition-delay: calc(var(--i) * 50ms);
+      &[data-up] {
+        height: var(--h);
+        opacity: 1;
+      }
+    }
+  }
+  .tile-link:hover & .demo-chart [data-up] {
+    height: var(--hover);
+  }
+  .demo-parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    [data-layout="compact"] & {
+      gap: 8px;
+    }
+  }
+  .demo-part {
+    --part: #d9d4d5;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding-block: 26px;
-    font-size: 17px;
-    [data-layout="compact"] & {
-      padding-block: 14px;
-      font-size: 16px;
-    }
+    gap: 9px;
+    padding: 12px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--color-ink);
-    + .demo-row {
-      border-top: 1px solid rgb(28 13 17 / 0.07);
+    [data-layout="compact"] & {
+      gap: 6px;
+      padding: 9px 7px;
+      font-size: 11.5px;
     }
-    > :last-child {
-      margin-left: auto;
+    .ss-text {
+      opacity: 0;
+      transition: opacity 0.4s;
     }
+    &[data-on] .ss-text {
+      opacity: 1;
+    }
+    &[data-color] {
+      --part: var(--p);
+      border-color: color-mix(in oklab, var(--p) 30%, #fff);
+      background: color-mix(in oklab, var(--p) 8%, #fff);
+    }
+  }
+  .demo-cube {
+    width: 22px;
+    flex: none;
+    [data-layout="compact"] & {
+      width: 18px;
+    }
+    transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i) * 60ms);
+    path {
+      transition:
+        fill 0.4s,
+        stroke 0.4s;
+    }
+  }
+  .tile-link:hover & .demo-cube {
+    translate: 0 -3px;
+  }
+}
+/* The cubes that stand for companies. --up runs from 0, at rest, to 1 under the pointer. */
+.company-cube {
+  translate: 0 calc(var(--up, 0) * -38%);
+  scale: calc(1 + var(--up, 0) * var(--grow, 0.3));
+  transition:
+    translate 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    scale 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* The company cubes as a tower. --u is one cube unit, sized so the clusters fill the width before they join. */
+.company-stage {
+  container-type: inline-size;
+}
+.company-tower {
+  --grow: 0;
+  --u: min(100cqw / 186, 2.6px);
+  /* Half the size of the oval the cubes start in */
+  --wide: 80;
+  --high: 84;
+  /* How far the clusters have joined, from 0 to 1. The tower grows a little as they do. */
+  --joined: clamp(0, (var(--p, 1) - 0.5) / 0.5, 1);
+  position: relative;
+  height: calc(var(--u) * 196);
+  scale: calc(1 + 0.3 * var(--joined));
+  @variant md {
+    --u: min(100cqw / 290, 3.4px);
+    --wide: 132;
+    --high: 62;
+    height: calc(var(--u) * 150);
+  }
+  /* Its shadow on the ground */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--u) * 140);
+    height: calc(var(--u) * 76);
+    translate: -50% -18%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 34%, transparent), transparent);
+    opacity: var(--joined);
+    @variant md {
+      width: calc(var(--u) * 170);
+      height: calc(var(--u) * 84);
+    }
+  }
+}
+.tower-cube {
+  --kx: var(--tx);
+  --ky: var(--ty);
+  @variant md {
+    --kx: var(--wx);
+    --ky: var(--wy);
+  }
+  /* Scattered to clusters, one cluster after another, then clusters to tower, the lower steps first. Each runs from 1 to 0 and eases out. */
+  --loose: clamp(0, 1 - (var(--p, 1) - var(--group) * 0.012) / 0.34, 1);
+  --split: clamp(0, 1 - (var(--p, 1) - 0.5 - var(--step) * 0.05) / 0.35, 1);
+  --from: calc(var(--loose) * var(--loose));
+  --off: calc(var(--split) * var(--split) * (1 - var(--from)));
+  position: absolute;
+  left: calc(50% + (var(--x) - 12) * var(--u));
+  top: calc(50% + (var(--y) - 11) * var(--u));
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 26);
+  translate: calc(((var(--ox) * var(--wide) - var(--x)) * var(--from) + var(--kx) * var(--off)) * var(--u))
+    calc(((var(--oy) * var(--high) - var(--y)) * var(--from) + var(--ky) * var(--off)) * var(--u));
+}
+/* The page you are on, in the navbar: its group's tab takes the page's colour and a bar on the navbar's bottom line. */
+.nav-current {
+  background: color-mix(in oklab, var(--c) 13%, transparent);
+  font-weight: 600;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.8125rem;
+    height: 3px;
+    background: var(--c);
+  }
+}
+.nav-current-item {
+  background: color-mix(in oklab, var(--c) 11%, #fff);
+  font-weight: 600;
+}
+.quote {
+  border-color: color-mix(in oklab, var(--c) 20%, #fff);
+  background: color-mix(in oklab, var(--c) 3%, #fff);
+  transition: border-color 0.25s;
+  &:hover {
+    border-color: color-mix(in oklab, var(--c) 50%, #fff);
   }
 }
 /* The same sky upside down, from the white page into the cream footer */
@@ -462,6 +687,9 @@
   .ticker:hover .ticker-track {
     animation-play-state: paused;
   }
+  .demo-status[data-live] i {
+    animation: live 2s ease-out infinite;
+  }
   .thread::after {
     animation: thread 5s linear infinite;
     animation-delay: calc(var(--i, 0) * -1.7s);
@@ -505,6 +733,10 @@
 }
 /* Without motion the names wrap into rows instead of running off the edge. */
 @media (prefers-reduced-motion: reduce) {
+  .company-cube {
+    translate: none;
+    scale: none;
+  }
   .ticker-track {
     width: auto;
   }
@@ -522,6 +754,15 @@
 @keyframes hero-in {
   from {
     transform: translateY(14px);
+  }
+}
+@keyframes live {
+  from {
+    box-shadow: 0 0 0 0 rgb(18 146 122 / 0.5);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 7px transparent;
   }
 }
 @keyframes thread {
