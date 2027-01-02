@@ -8,7 +8,7 @@ function Quote({ name, color, quote, lead = false }: (typeof testimonials)[numbe
   return (
     <figure style={{ "--c": color } as React.CSSProperties} className={`tile flex h-full flex-col justify-between gap-8 p-6 ${lead ? "tile-lead sm:p-8 xl:p-12" : "lg:p-7"}`}>
       <blockquote
-        className={lead ? "text-2xl font-[350] leading-snug tracking-[-0.03em] sm:text-[1.75rem] xl:text-[2.25rem] xl:leading-[1.22]" : "text-lg leading-relaxed text-ink/85 md:max-lg:text-base"}
+        className={lead ? "text-[1.3125rem] font-[350] leading-snug tracking-[-0.03em] sm:text-[1.75rem] xl:text-[2.25rem] xl:leading-[1.22]" : "text-lg leading-relaxed text-ink/85 md:max-lg:text-base"}
       >
         “{quote}”
       </blockquote>

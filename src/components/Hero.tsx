@@ -26,7 +26,7 @@ export function Hero() {
               Placements and internships in <span className="underline decoration-ink/35 underline-offset-4 group-hover:decoration-ink">57 companies</span>
             </span>
           </Link>
-          <h1 className="hero-in mt-[clamp(0.875rem,2svh,1.25rem)] text-[min(0.4rem+8.4vw,3rem)] font-[350] leading-none tracking-[-0.04em] [--i:1] sm:text-[clamp(2.75rem,min(4.7vw,7.6svh),5.25rem)] lg:mt-[3.5svh] lg:whitespace-nowrap lg:text-[min(4.6vw,11svh,4.5rem)]">
+          <h1 className="hero-in mt-[clamp(0.875rem,2svh,1.25rem)] text-[min(0.5rem+7.4vw,2.75rem)] font-[350] leading-none tracking-[-0.04em] [--i:1] sm:text-[clamp(2.75rem,min(4.7vw,7.6svh),5.25rem)] lg:mt-[3.5svh] lg:whitespace-nowrap lg:text-[min(4.6vw,11svh,4.5rem)]">
             <span className="text-ink/65">From the classroom</span> <br />
             to the first job.
           </h1>

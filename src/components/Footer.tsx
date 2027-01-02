@@ -32,7 +32,7 @@ export function Footer() {
 
           <div className="grid w-full gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <p className="max-w-[18ch] text-balance text-[1.625rem] font-[350] leading-tight tracking-[-0.035em]">From the classroom to the first job</p>
+              <p className="max-w-[18ch] text-balance text-[1.4375rem] sm:text-[1.625rem] font-[350] leading-tight tracking-[-0.035em]">From the classroom to the first job</p>
               <a href={contact.phoneHref} className={`${link} mt-4`}>
                 {contact.phone}
               </a>

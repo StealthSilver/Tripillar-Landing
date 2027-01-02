@@ -22,7 +22,7 @@ export function TowerCards({
             <div className="step relative flex flex-1 flex-col items-center rounded-3xl border px-6 pb-9 pt-8 text-center md:px-4 lg:px-8 lg:pb-12 lg:pt-10">
               <Pill name={step.label} color={step.color} />
               <Art name={step.art ?? `blocks-${i + 1}-${step.color.slice(1)}`} show="15rem" className="h-52 w-auto lg:h-68" />
-              <h3 className="mt-5 text-balance text-[1.75rem] font-[350] leading-tight tracking-[-0.035em] md:max-lg:text-2xl xl:text-[2rem]">{step.title}</h3>
+              <h3 className="mt-5 text-balance text-[1.5rem] sm:text-[1.75rem] font-[350] leading-tight tracking-[-0.035em] md:max-lg:text-2xl xl:text-[2rem]">{step.title}</h3>
               <p className="mt-3 max-w-[36ch] text-balance leading-relaxed text-ink/75">{step.text}</p>
             </div>
           </Reveal>
@@ -45,7 +45,7 @@ export function Numbers() {
             />
           )}
           <dt className="mx-auto mt-3 max-w-[22ch] text-balance leading-snug text-ink/75">{item.label}</dt>
-          <dd className="text-6xl font-[350] leading-none tracking-[-0.05em] lg:text-[5rem]">
+          <dd className="text-5xl sm:text-6xl font-[350] leading-none tracking-[-0.05em] lg:text-[5rem]">
             <CountUp value={item.value} />
           </dd>
         </div>

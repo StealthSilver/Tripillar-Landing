@@ -55,14 +55,14 @@ function Cards({ items, columns, color, scene }: { items: Item[]; columns: 2 | 3
             i={i % columns}
             className={`${double ? (columns === 4 ? "xl:col-span-2" : "lg:col-span-2") : ""} ${pairUp ? (columns === 4 ? "sm:max-xl:col-span-2" : "sm:max-lg:col-span-2") : ""}`}
           >
-            <div style={tint(color(i))} className={`tile flex h-full min-h-60 flex-col p-6 lg:p-7 ${double ? "tile-lead" : ""}`}>
+            <div style={tint(color(i))} className={`tile flex h-full sm:min-h-60 flex-col p-6 lg:p-7 ${double ? "tile-lead" : ""}`}>
               <div className={`flex h-full flex-col items-start ${object ? "max-sm:pb-44 sm:max-w-[54%]" : ""}`}>
                 <h3 className="flex items-center gap-2.5 font-medium">
                   <Cube color={color(i)} className="size-6 shrink-0" />
                   {item.name}
                 </h3>
                 <p
-                  className={`mt-auto pt-10 font-[350] leading-snug tracking-[-0.025em] ${double ? "max-w-[24ch] text-[1.625rem] lg:text-[1.875rem]" : "max-w-[28ch] text-[1.375rem]"}`}
+                  className={`mt-auto pt-10 font-[350] leading-snug tracking-[-0.025em] ${double ? "max-w-[24ch] text-[1.4375rem] sm:text-[1.625rem] lg:text-[1.875rem]" : "max-w-[28ch] text-[1.375rem]"}`}
                 >
                   {item.text}
                 </p>
@@ -104,7 +104,7 @@ function Journey({ items, color }: { items: Item[]; color: (i: number) => string
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-2xl font-[350] leading-tight tracking-[-0.03em] lg:text-[1.75rem]">{item.name}</h3>
+                <h3 className="text-[1.3125rem] sm:text-2xl font-[350] leading-tight tracking-[-0.03em] lg:text-[1.75rem]">{item.name}</h3>
                 <p className="mt-3 leading-relaxed text-ink/75">{item.text}</p>
               </div>
             </div>

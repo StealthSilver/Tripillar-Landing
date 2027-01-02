@@ -9,8 +9,8 @@ export function CollegeLogos() {
   return (
     <ul className="mt-9 grid w-full grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:mt-11 lg:grid-cols-4">
       {collegeLogos.map(({ name, src, width, height }, i) => (
-        <Reveal as="li" key={src} i={i % 4} className="grid h-24 place-items-center rounded-xl border border-ink/8 bg-white px-4 sm:h-30 sm:px-7">
-          <Image src={src} alt={name} width={width} height={height} unoptimized className="max-h-13 w-auto max-w-full object-contain" />
+        <Reveal as="li" key={src} i={i % 4} className="grid h-20 place-items-center rounded-xl border border-ink/8 bg-white px-4 sm:h-30 sm:px-7">
+          <Image src={src} alt={name} width={width} height={height} unoptimized className="max-h-11 sm:max-h-13 w-auto max-w-full object-contain" />
         </Reveal>
       ))}
     </ul>
@@ -39,7 +39,7 @@ export function Panel({
       className="step relative flex flex-col items-center rounded-3xl border px-4 pb-10 pt-14 sm:px-8 lg:px-10 lg:pb-14 lg:pt-16"
     >
       <Pill as="h3" name={name} color={color} />
-      <p className="max-w-[24ch] text-balance text-center text-[1.625rem] font-[350] leading-tight tracking-[-0.035em] sm:max-w-[30ch] lg:text-[2rem]">
+      <p className="max-w-[24ch] text-balance text-center text-[1.4375rem] sm:text-[1.625rem] font-[350] leading-tight tracking-[-0.035em] sm:max-w-[30ch] lg:text-[2rem]">
         {text}
       </p>
       {children}
@@ -82,16 +82,16 @@ export function Partners() {
         href="/partners/industry"
         link="Partner as a company"
       >
-        <ul className="mt-9 flex max-w-4xl flex-wrap justify-center gap-2.5 sm:gap-3.5 lg:mt-11">
+        <ul className="mt-9 flex max-w-4xl flex-wrap justify-center gap-2 sm:gap-3.5 lg:mt-11">
           {industryPartners.map((name, i) => {
             const { color } = about.subjects[i % about.subjects.length];
             return (
               <li
                 key={name}
                 style={{ "--c": color } as React.CSSProperties}
-                className="subject flex items-center gap-2.5 whitespace-nowrap rounded-full border py-2.5 pl-3 pr-5 font-medium sm:py-3 sm:pl-4 sm:pr-6 sm:text-lg"
+                className="subject flex items-center gap-2.5 whitespace-nowrap rounded-full border py-1.5 pl-2.5 pr-4 text-sm font-medium sm:py-3 sm:pl-4 sm:pr-6 sm:text-lg"
               >
-                <Cube color={color} className="size-6" />
+                <Cube color={color} className="size-5 sm:size-6" />
                 {name}
               </li>
             );
