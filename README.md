@@ -26,6 +26,5 @@ npm run dev
 ## Before launch
 
 - Have Tripillar check the new copy in `src/lib/pages.ts`, especially the step-by-step sections and the questions and answers.
-- Replace the placeholder names in `industryPartners` (`src/lib/site.ts`) with the real companies.
 - The contact form opens the visitor's email app. Connect it to a form service to receive enquiries directly.
-- Replace the Instagram, X and LinkedIn addresses in `social` (`src/lib/site.ts`). They open each network's front page, because the current site links to no profiles.
+- Replace the Instagram, Facebook and LinkedIn addresses in `social` (`src/lib/site.ts`). They open each network's front page, because the current site links to no profiles.

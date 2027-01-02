@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { about, collegeLogos, industryPartners, partnerColors } from "@/lib/site";
+import { about, collegeLogos, companies, partnerColors } from "@/lib/site";
 import { Cube } from "./Block";
 import { ButtonLink } from "./ButtonLink";
 import { Reveal } from "./Motion";
@@ -21,6 +21,7 @@ export function CollegeLogos() {
 export function Panel({
   name,
   color,
+  value,
   text,
   href,
   link,
@@ -28,6 +29,8 @@ export function Panel({
 }: {
   name: string;
   color: string;
+  /** A large number the text carries on from. */
+  value?: number;
   text: string;
   href?: string;
   link?: string;
@@ -40,6 +43,7 @@ export function Panel({
     >
       <Pill as="h3" name={name} color={color} />
       <p className="max-w-[24ch] text-balance text-center text-[1.4375rem] sm:text-[1.625rem] font-[350] leading-tight tracking-[-0.035em] sm:max-w-[30ch] lg:text-[2rem]">
+        {value && <span className="mb-3 block text-[5rem] font-medium leading-none tracking-[-0.06em] text-(--c) sm:text-[6.5rem] lg:text-[8rem]">{value}</span>}{" "}
         {text}
       </p>
       {children}
@@ -78,25 +82,17 @@ export function Partners() {
       <Panel
         name="Industry partners"
         color={partnerColors.industry}
-        text="57 companies offer our students jobs and internships"
+        value={companies}
+        text="companies offer our students jobs and internships"
         href="/partners/industry"
         link="Partner as a company"
       >
-        <ul className="mt-9 flex max-w-4xl flex-wrap justify-center gap-2 sm:gap-3.5 lg:mt-11">
-          {industryPartners.map((name, i) => {
-            const { color } = about.subjects[i % about.subjects.length];
-            return (
-              <li
-                key={name}
-                style={{ "--c": color } as React.CSSProperties}
-                className="subject flex items-center gap-2.5 whitespace-nowrap rounded-full border py-1.5 pl-2.5 pr-4 text-sm font-medium sm:py-3 sm:pl-4 sm:pr-6 sm:text-lg"
-              >
-                <Cube color={color} className="size-5 sm:size-6" />
-                {name}
-              </li>
-            );
-          })}
-        </ul>
+        {/* One cube for each company, which stay unnamed. */}
+        <div aria-hidden className="mt-9 flex max-w-[17.5rem] flex-wrap justify-center gap-1.5 sm:max-w-[30rem] sm:gap-2 lg:mt-11 lg:max-w-[56rem] lg:gap-2.5">
+          {Array.from({ length: companies }, (_, i) => (
+            <Cube key={i} color={about.subjects[(i * 7 + Math.floor(i / 19) * 5) % about.subjects.length].color} className="size-5.5 sm:size-7 lg:size-9" />
+          ))}
+        </div>
       </Panel>
     </section>
   );
